@@ -42,8 +42,8 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
   z-index: -1;
   background: var(--section-background);
   pointer-events: none;
-  -webkit-mask: var(--wave-mask) top center / 100% calc(var(--wave-size) + 1px) no-repeat, linear-gradient(#000, #000) bottom center / 100% calc(100% - var(--wave-size)) no-repeat;
-  mask: var(--wave-mask) top center / 100% calc(var(--wave-size) + 1px) no-repeat, linear-gradient(#000, #000) bottom center / 100% calc(100% - var(--wave-size)) no-repeat;
+  -webkit-mask: var(--wave-mask) top center / calc(100% + 2px) calc(var(--wave-size) + 1px) no-repeat, linear-gradient(#000, #000) bottom center / 100% calc(100% - var(--wave-size)) no-repeat;
+  mask: var(--wave-mask) top center / calc(100% + 2px) calc(var(--wave-size) + 1px) no-repeat, linear-gradient(#000, #000) bottom center / 100% calc(100% - var(--wave-size)) no-repeat;
 }
 #main { scroll-margin-top: var(--header-height); }
 .skip { position: fixed; z-index: 10; top: .75rem; left: .75rem; padding: .6rem 1rem; transform: translateY(-150%); background: var(--paper); }
@@ -241,6 +241,7 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
   .hero { min-height: 555px; }
   .about-inner { gap: 2.5rem; }
   .make-grid { grid-template-columns: .75fr 1.25fr; }
+  .tale-form select, .tale-form textarea { font-size: 1rem; }
 }
 
 @media (max-width: 680px) {
@@ -278,7 +279,6 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
   .section-heading { margin-bottom: 1.65rem; }
   .make-illustration figcaption { padding: 1.05rem 1.1rem .85rem; }
   .make-intro p:last-child { margin-top: .35rem; font-size: clamp(1.25rem, 5.3vw, 1.9rem); }
-  .tale-form select, .tale-form textarea { font-size: 1rem; }
   .footer nav { flex-wrap: wrap; }
   .footer nav a { display: inline-flex; min-height: 44px; align-items: center; }
 }
@@ -317,6 +317,14 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
   .reader-page { min-height: 130px; }
   .reader-left { min-height: 0; }
   .reader-cover { width: min(100%, 42svh); }
+}
+
+@media (min-width: 520px) and (max-width: 940px) and (max-height: 500px) {
+  .hero { min-height: max(295px, calc(100svh - var(--header-height))); }
+  .hero-inner { padding-block: clamp(1rem, 5svh, 2rem) calc(58px + var(--wave-size)); }
+  .hero-copy h1 { font-size: clamp(2rem, 7.5svh, 3.4rem); line-height: 1.08; }
+  .hero-description { font-size: .88rem; line-height: 1.6; margin-bottom: .75rem; }
+  .hero-copy .button { min-height: 44px; padding-block: .55rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
