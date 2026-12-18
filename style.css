@@ -176,13 +176,13 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
 
 .make { --section-background: linear-gradient(105deg, #fcf6e9b0, #fff7ecd9 50%, #f7ead480), url('workshop-bg.jpg') 50% 52% / cover, var(--paper); }
 .make-grid { display: grid; grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); align-items: center; gap: clamp(1.2rem, 4vw, 3.75rem); }
-.make-intro { min-width: 0; display: grid; background: #211922; color: #fff1da; border: 1px solid #6d4d39; border-radius: 34px 66px 34px 62px / 48px 34px 50px 32px; overflow: hidden; box-shadow: 0 13px 27px #58382035; }
+.make-intro { min-width: 0; display: grid; container-type: inline-size; background: #211922; color: #fff1da; border: 1px solid #6d4d39; border-radius: 34px 66px 34px 62px / 48px 34px 50px 32px; overflow: hidden; box-shadow: 0 13px 27px #58382035; }
 .make-illustration { position: relative; isolation: isolate; margin: 0; }
 .make-illustration picture, .make-illustration img { display: block; width: 100%; height: auto; }
 .make-illustration picture { position: relative; }
 .make-illustration picture::after { content: ''; position: absolute; inset: auto 0 0; height: 24px; background: linear-gradient(0deg, #211922, transparent); pointer-events: none; }
 .make-illustration figcaption { position: absolute; inset: auto 0 0; padding: clamp(2.3rem, 6vw, 4rem) clamp(1.35rem, 3.5vw, 2.35rem) clamp(1.2rem, 3.5vw, 2.25rem); background: linear-gradient(0deg, #211922f6 7%, #211922c7 52%, transparent); }
-.make-intro p:last-child { margin-top: .65rem; font: 700 clamp(1.7rem, 3.4vw, 2.65rem)/1.28 var(--serif); letter-spacing: -.055em; }
+.make-intro p:last-child { margin-top: .65rem; font: 700 clamp(1.12rem, 2.45vw, 2.25rem)/1.28 var(--serif); font-size: clamp(1.12rem, 7.8cqi, 2.25rem); letter-spacing: -.055em; word-break: keep-all; }
 .tale-form { position: relative; isolation: isolate; min-width: 0; scroll-margin-top: calc(var(--header-height) + 1rem); padding: clamp(1.35rem, 3.7vw, 3.2rem); border: 1px solid #dfc8a7; border-radius: 50px 30px 45px 27px / 35px 36px 27px 40px; background: #fff8eb; box-shadow: 0 12px 34px #6f4a2524; }
 .tale-form::before { position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(190px, 22vw, 240px); border-radius: 50px 30px 45% 32% / 35px 36px 14% 10%; background: linear-gradient(112deg, #f7dfb6, #fff0da 62%, #f6e3ca); content: ''; pointer-events: none; }
 .form-intro { max-width: 40ch; margin-bottom: 1.25rem; font-size: .9rem; }
