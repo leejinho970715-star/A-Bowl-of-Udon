@@ -25,7 +25,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentScene = 0;
 let autoplay = !reducedMotion.matches;
 let heroVisible = true;
-let pointerOverHero = false;
+let pointerOverControl = false;
 let sceneTimer;
 let captionMotion;
 
@@ -52,7 +52,7 @@ function showScene(index) {
 
 function syncSceneTimer() {
   window.clearInterval(sceneTimer);
-  if (autoplay && heroVisible && !pointerOverHero && !hero.matches(':focus-within') && !document.hidden) {
+  if (autoplay && heroVisible && !pointerOverControl && !hero.matches(':focus-within') && !document.hidden) {
     sceneTimer = window.setInterval(() => showScene((currentScene + 1) % scenes.length), 2000);
   }
 }
@@ -72,15 +72,17 @@ sceneButtons.forEach((button, index) => {
 });
 scenePlay.hidden = false;
 scenePlay.addEventListener('click', () => setAutoplay(!autoplay));
-hero.addEventListener('pointerenter', (event) => {
-  if (event.pointerType === 'mouse') {
-    pointerOverHero = true;
+hero.querySelectorAll('a, button').forEach((control) => {
+  control.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') {
+      pointerOverControl = true;
+      syncSceneTimer();
+    }
+  });
+  control.addEventListener('pointerleave', () => {
+    pointerOverControl = false;
     syncSceneTimer();
-  }
-});
-hero.addEventListener('pointerleave', () => {
-  pointerOverHero = false;
-  syncSceneTimer();
+  });
 });
 hero.addEventListener('focusin', syncSceneTimer);
 hero.addEventListener('focusout', () => window.requestAnimationFrame(syncSceneTimer));
