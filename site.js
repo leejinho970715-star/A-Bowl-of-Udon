@@ -26,6 +26,7 @@ let currentScene = 0;
 let autoplay = !reducedMotion.matches;
 let heroVisible = true;
 let pointerOverControl = false;
+let heroSwipeStart;
 let sceneTimer;
 let captionMotion;
 
@@ -52,8 +53,8 @@ function showScene(index) {
 
 function syncSceneTimer() {
   window.clearInterval(sceneTimer);
-  if (autoplay && heroVisible && !pointerOverControl && !hero.matches(':focus-within') && !document.hidden) {
-    sceneTimer = window.setInterval(() => showScene((currentScene + 1) % scenes.length), 2000);
+  if (autoplay && heroVisible && !pointerOverControl && !heroSwipeStart && !hero.matches(':focus-within') && !document.hidden) {
+    sceneTimer = window.setInterval(() => showScene((currentScene + 1) % scenes.length), 3000);
   }
 }
 
@@ -83,6 +84,27 @@ hero.querySelectorAll('a, button').forEach((control) => {
     pointerOverControl = false;
     syncSceneTimer();
   });
+});
+hero.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch' || !event.isPrimary || event.target.closest('a, button')) return;
+  heroSwipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  syncSceneTimer();
+});
+window.addEventListener('pointerup', (event) => {
+  if (heroSwipeStart?.id !== event.pointerId) return;
+  const distanceX = event.clientX - heroSwipeStart.x;
+  const distanceY = event.clientY - heroSwipeStart.y;
+  if (Math.abs(distanceX) >= 44 && Math.abs(distanceX) > Math.abs(distanceY) * 1.35) {
+    const direction = distanceX < 0 ? 1 : -1;
+    showScene((currentScene + direction + scenes.length) % scenes.length);
+  }
+  heroSwipeStart = undefined;
+  syncSceneTimer();
+});
+window.addEventListener('pointercancel', (event) => {
+  if (heroSwipeStart?.id !== event.pointerId) return;
+  heroSwipeStart = undefined;
+  syncSceneTimer();
 });
 hero.addEventListener('focusin', syncSceneTimer);
 hero.addEventListener('focusout', () => window.requestAnimationFrame(syncSceneTimer));
