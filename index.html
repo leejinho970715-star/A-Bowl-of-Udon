@@ -55,9 +55,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5.1">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="stories.js?v=2" defer></script>
-  <script src="site.js?v=5" defer></script>
+  <script src="site.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -180,25 +180,37 @@
           <p class="eyebrow ink"><span aria-hidden="true">✧</span> 동화 만들기</p>
           <h2 id="make-title">같은 장면,<br>나만의 다음 장.</h2>
           <p class="form-intro">동화 한 편과 다른 인물을 골라요. 내 기억과 그 인물의 다음 선택을 더하면 새 이야기가 열려요.</p>
-          <div class="form-pair">
-            <div><label for="origin">어느 동화를 다시 쓸까요?</label>
-              <select id="origin" name="origin" required>
-                <option value="" disabled selected>동화 고르기</option>
-                <option value="key">주머니 속의 열쇠</option>
-                <option value="rain">우산 속에 내리는 비</option>
-                <option value="star">별을 반납하는 밤</option>
-              </select></div>
-            <div><label for="viewpoint">누구의 눈으로 볼까요?</label>
-              <select id="viewpoint" name="viewpoint" required disabled>
-                <option value="" disabled selected>동화를 먼저 골라 주세요</option>
-              </select></div>
+          <fieldset class="story-picker">
+            <legend>어느 동화를 다시 쓸까요?</legend>
+            <div class="story-choices">
+              <label class="story-option story-key">
+                <input type="radio" name="origin" value="key" required>
+                <span class="story-tile"><img src="key.jpg" width="56" height="56" alt="" loading="lazy"><span>주머니 속의 열쇠</span></span>
+              </label>
+              <label class="story-option story-rain">
+                <input type="radio" name="origin" value="rain" required>
+                <span class="story-tile"><img src="rain.jpg" width="56" height="56" alt="" loading="lazy"><span>우산 속에 내리는 비</span></span>
+              </label>
+              <label class="story-option story-star">
+                <input type="radio" name="origin" value="star" required>
+                <span class="story-tile"><img src="star.jpg" width="56" height="56" alt="" loading="lazy"><span>별을 반납하는 밤</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset id="viewpoint-picker" class="viewpoint-picker" disabled>
+            <legend>누구의 눈으로 볼까요?</legend>
+            <div id="viewpoint-options" class="viewpoint-options"><p>동화를 먼저 골라 주세요.</p></div>
+          </fieldset>
+          <div class="writing-field">
+            <label for="memory">그 장면에서 떠오른 내 경험</label>
+            <p class="field-hint" id="memory-hint" aria-live="polite">동화를 고르면 장면에 맞는 질문이 나와요.</p>
+            <textarea id="memory" name="memory" rows="3" maxlength="300" required aria-describedby="memory-hint" placeholder="그때 있었던 일을 한두 문장으로 적어 보세요."></textarea>
           </div>
-          <label for="memory">그 장면에서 떠오른 내 경험</label>
-          <p class="field-hint" id="memory-hint">동화를 고르면 장면에 맞는 질문이 나와요.</p>
-          <textarea id="memory" name="memory" rows="3" maxlength="300" required aria-describedby="memory-hint" placeholder="그때 있었던 일을 한두 문장으로 적어 보세요."></textarea>
-          <label for="choice">그 인물의 다음 선택 <span>(선택)</span></label>
-          <textarea id="choice" name="choice" rows="2" maxlength="300" placeholder="그 인물이 새로 건넬 말이나 행동을 적어 보세요."></textarea>
-          <button class="button primary" type="submit">나만의 동화 펼치기 <span aria-hidden="true">↗</span></button>
+          <div class="writing-field">
+            <label for="choice">그 인물의 다음 선택 <span>(선택)</span></label>
+            <textarea id="choice" name="choice" rows="2" maxlength="300" placeholder="그 인물이 새로 건넬 말이나 행동을 적어 보세요."></textarea>
+          </div>
+          <button class="button primary tale-submit" type="submit">나만의 동화 펼치기 <span aria-hidden="true">✦</span></button>
           <p class="privacy">입력한 내용은 이 페이지 안에서만 사용돼요.</p>
         </form>
       </div>
@@ -245,7 +257,7 @@
       </div>
       <p class="reader-hint">화살표 또는 옆으로 밀어서 페이지를 넘겨 보세요.</p>
       <div class="reader-actions">
-        <a id="rewrite-tale" href="#make" class="button primary" hidden>이 동화 다시 쓰기 <span aria-hidden="true">↗</span></a>
+        <a id="rewrite-tale" href="#tale-form" class="button primary" hidden>이 동화 다시 쓰기 <span aria-hidden="true">↗</span></a>
         <button id="save-tale" type="button" class="button primary" hidden>동화 저장하기 <span aria-hidden="true">↓</span></button>
       </div>
     </div>

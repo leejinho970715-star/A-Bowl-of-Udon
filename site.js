@@ -313,36 +313,51 @@ document.querySelectorAll('[data-story]').forEach((button) => {
 });
 
 const form = document.getElementById('tale-form');
-const origin = document.getElementById('origin');
-const viewpoint = document.getElementById('viewpoint');
+const origin = form.elements.origin;
+const viewpointPicker = document.getElementById('viewpoint-picker');
+const viewpointOptions = document.getElementById('viewpoint-options');
+const viewpointPrompt = viewpointOptions.firstElementChild;
 const memory = document.getElementById('memory');
 const choice = document.getElementById('choice');
 const memoryHint = document.getElementById('memory-hint');
 
 function updateViewpoints() {
   const story = stories[origin.value];
-  const currentViewpoint = viewpoint.value;
-  const placeholder = new Option(story ? '인물 고르기' : '동화를 먼저 골라 주세요', '', true, true);
-  placeholder.disabled = true;
-  viewpoint.replaceChildren(placeholder);
-  viewpoint.disabled = !story;
+  const currentViewpoint = form.querySelector('[name="viewpoint"]:checked')?.value;
+  viewpointPicker.disabled = !story;
   if (story) {
-    Object.entries(story.viewpoints).forEach(([id, character]) => {
-      viewpoint.add(new Option(character.name, id, false, id === currentViewpoint));
+    const options = Object.entries(story.viewpoints).map(([id, character]) => {
+      const label = document.createElement('label');
+      label.className = 'viewpoint-option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'viewpoint';
+      input.value = id;
+      input.required = true;
+      input.checked = id === currentViewpoint;
+      const caption = document.createElement('span');
+      caption.textContent = character.name;
+      label.append(input, caption);
+      return label;
     });
+    viewpointOptions.replaceChildren(...options);
+  } else {
+    viewpointOptions.replaceChildren(viewpointPrompt);
   }
   memoryHint.textContent = story?.question ?? '동화를 고르면 장면에 맞는 질문이 나와요.';
 }
 
 window.addEventListener('pageshow', updateViewpoints);
-origin.addEventListener('change', updateViewpoints);
+form.addEventListener('change', (event) => {
+  if (event.target.name === 'origin') updateViewpoints();
+});
 memory.addEventListener('input', () => memory.setCustomValidity(''));
 
 rewriteLink.addEventListener('click', () => {
   origin.value = activeStoryId;
   updateViewpoints();
   reader.close();
-  origin.focus({ preventScroll: true });
+  form.querySelector('[name="origin"]:checked')?.focus({ preventScroll: true });
 });
 
 form.addEventListener('submit', (event) => {
@@ -355,7 +370,7 @@ form.addEventListener('submit', (event) => {
   }
 
   const story = stories[origin.value];
-  const character = story?.viewpoints[viewpoint.value];
+  const character = story?.viewpoints[form.elements.viewpoint?.value];
   if (!character) return;
 
   const nextChoice = choice.value.trim();
