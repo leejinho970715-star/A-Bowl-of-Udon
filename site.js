@@ -158,6 +158,8 @@ document.getElementById('new-quote').addEventListener('click', () => {
 const reader = document.getElementById('reader');
 const readerTitle = document.getElementById('reader-title');
 const readerText = document.getElementById('reader-text');
+const leftPage = readerText.querySelector('.reader-left');
+const rightPage = readerText.querySelector('.reader-right');
 const download = document.getElementById('save-tale');
 const rewriteLink = document.getElementById('rewrite-tale');
 const readerCover = document.getElementById('reader-cover');
@@ -170,43 +172,52 @@ const readerProgress = document.getElementById('reader-progress');
 const previousPage = document.getElementById('previous-page');
 const nextPage = document.getElementById('next-page');
 const turningLeaf = document.getElementById('turning-leaf');
-const narrowReader = window.matchMedia('(max-width: 640px)');
+const narrowReader = window.matchMedia('(max-width: 680px), (max-width: 940px) and (max-height: 500px)');
 let activeStoryId;
 let activeParagraphs = [];
-let currentSpread = 0;
+let currentLeaf = 0;
 let turnMotion;
 let gestureStart;
 let backdropPress = false;
 
-function spreadCount() {
-  return Math.ceil((activeParagraphs.length + 1) / 2);
+function pagesPerView() {
+  return narrowReader.matches ? 1 : 2;
 }
 
-function renderSpread() {
-  const rightIndex = currentSpread * 2;
-  const leftIndex = rightIndex - 1;
-  const opening = currentSpread === 0;
+function renderPages() {
+  const single = narrowReader.matches;
+  const step = pagesPerView();
+  const firstLeaf = Math.floor(currentLeaf / step) * step;
+  const opening = firstLeaf === 0;
+  const rightIndex = single ? firstLeaf - 1 : firstLeaf;
+  const leftIndex = firstLeaf - 1;
+  leftPage.hidden = single && !opening;
+  rightPage.hidden = single && opening;
   readerCover.hidden = !opening;
-  leftCopy.hidden = opening;
+  leftCopy.hidden = single || opening;
   leftCopy.textContent = activeParagraphs[leftIndex] ?? '';
   leftFolio.textContent = opening ? '' : String(leftIndex + 1);
-  rightCopy.hidden = rightIndex >= activeParagraphs.length;
+  rightCopy.hidden = rightIndex < 0 || rightIndex >= activeParagraphs.length;
   rightCopy.textContent = activeParagraphs[rightIndex] ?? '';
   rightFolio.textContent = rightCopy.hidden ? '' : String(rightIndex + 1);
   readerEnd.hidden = !rightCopy.hidden;
-  readerProgress.textContent = `${currentSpread + 1} / ${spreadCount()} 펼침`;
+  const total = Math.ceil((activeParagraphs.length + 1) / step);
+  const position = Math.floor(currentLeaf / step) + 1;
+  readerProgress.textContent = `${position} / ${total} ${single ? '쪽' : '펼침'}`;
   previousPage.setAttribute('aria-disabled', String(opening));
-  nextPage.setAttribute('aria-disabled', String(currentSpread + 1 === spreadCount()));
+  nextPage.setAttribute('aria-disabled', String(position === total));
+  readerText.scrollTop = 0;
 }
 
 function turnPage(direction) {
-  const next = currentSpread + direction;
-  if (next < 0 || next >= spreadCount()) return;
+  const step = pagesPerView();
+  const next = Math.floor(currentLeaf / step) * step + direction * step;
+  if (next < 0 || next > activeParagraphs.length) return;
 
   turnMotion?.cancel();
   turningLeaf.hidden = true;
   if (!reducedMotion.matches) {
-    turningLeaf.textContent = direction > 0 ? rightCopy.textContent : leftCopy.textContent;
+    turningLeaf.textContent = narrowReader.matches || direction > 0 ? rightCopy.textContent : leftCopy.textContent;
     turningLeaf.classList.toggle('from-left', direction < 0);
     turningLeaf.hidden = false;
     const pageAngle = direction * (narrowReader.matches ? -14 : -122);
@@ -218,10 +229,17 @@ function turnPage(direction) {
     turnMotion = animation;
     animation.onfinish = () => { turningLeaf.hidden = true; };
   }
-  currentSpread = next;
-  renderSpread();
+  currentLeaf = next;
+  renderPages();
 }
 
+narrowReader.addEventListener('change', () => {
+  if (!reader.open) return;
+  turnMotion?.cancel();
+  turningLeaf.hidden = true;
+  // Keep the leaf as the reading position when a rotation changes the number of visible pages.
+  renderPages();
+});
 previousPage.addEventListener('click', () => turnPage(-1));
 nextPage.addEventListener('click', () => turnPage(1));
 reader.addEventListener('keydown', (event) => {
@@ -260,16 +278,17 @@ reader.addEventListener('close', () => {
 function openReader({ title, art, label, paragraphs, sourceId }) {
   activeStoryId = sourceId;
   activeParagraphs = paragraphs;
-  currentSpread = 0;
+  currentLeaf = 0;
   readerTitle.textContent = title;
   document.getElementById('cover-title').textContent = title;
   document.getElementById('reader-art').src = art;
   document.getElementById('reader-label').textContent = label;
-  renderSpread();
+  renderPages();
   rewriteLink.hidden = !sourceId;
   download.hidden = Boolean(sourceId);
   reader.showModal();
   reader.scrollTop = 0;
+  readerText.scrollTop = 0;
   reader.querySelector('.close').focus({ preventScroll: true });
 }
 

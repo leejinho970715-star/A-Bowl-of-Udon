@@ -9,9 +9,9 @@
   <meta name="description" content="우동한사발은 동화를 함께 읽고 다시 쓰는 어른들의 소모임입니다. 세 편의 창작 동화를 읽고 다른 인물의 시선에 내 경험을 더해 새 이야기를 짓습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://leejinho970715-star.github.io/A-Bowl-of-Udon/">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="brand-icon.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="brand-icon.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" sizes="180x180">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="우동한사발">
   <meta property="og:locale" content="ko_KR">
@@ -55,16 +55,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4.1">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="stories.js?v=2" defer></script>
-  <script src="site.js?v=4" defer></script>
+  <script src="site.js?v=5" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="#top" aria-label="우동한사발 홈">
-        <img class="brand-icon" src="brand-icon.png" alt="" width="39" height="39">
+        <img class="brand-icon" src="brand-icon.png?v=2" alt="" width="39" height="39">
         <span class="brand-name">우동한사발<span lang="en">A BOWL OF UDON</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
@@ -73,7 +73,7 @@
         <a href="#books">동화 책장</a>
         <a href="#sentences">한 문장</a>
       </nav>
-      <a class="button small nav-cta" href="#make">나만의 동화 짓기 <span aria-hidden="true">↗</span></a>
+      <a class="button small nav-cta" href="#make" aria-label="나만의 동화 짓기"><span class="nav-cta-full">나만의 동화 짓기</span><span class="nav-cta-short" aria-hidden="true">동화 짓기</span><span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -115,6 +115,7 @@
           <div><span aria-hidden="true">☾</span><div><h3>내 경험을 다음 장에 더해요</h3><p>동화 속 한 장면에서 떠오른 내 기억을 적어 봅니다. 그 기억을 지닌 인물이 어떤 선택을 할지 상상해 봐요.</p></div></div>
         </div>
       </div>
+      <div class="section-mascot" data-reveal aria-hidden="true"><img src="mascot-fox.png" alt="" width="600" height="400" loading="lazy" decoding="async"></div>
     </section>
 
     <section id="books" class="books section" aria-labelledby="books-title">
@@ -145,6 +146,7 @@
           </article>
         </div>
       </div>
+      <div class="section-mascot shelf-mascot" data-reveal aria-hidden="true"><img src="mascot-duck.png" alt="" width="600" height="400" loading="lazy" decoding="async"></div>
     </section>
 
     <section id="sentences" class="sentences section" aria-labelledby="sentence-title">
@@ -163,11 +165,12 @@
     </section>
 
     <section id="make" class="make section" aria-labelledby="make-title">
+      <div class="section-mascot workshop-mascot" data-reveal aria-hidden="true"><img src="mascot-bear.png" alt="" width="600" height="400" loading="lazy" decoding="async"></div>
       <div class="wrap make-grid" data-reveal>
         <div class="make-intro">
           <figure class="make-illustration">
             <picture>
-              <source media="(max-width: 680px)" srcset="workshop-wide.jpg" width="1536" height="1024">
+              <source media="(max-width: 680px)" srcset="workshop-wide-768.jpg 768w, workshop-wide.jpg 1536w" sizes="calc(100vw - 38px)" width="1536" height="1024">
               <img src="workshop-portrait.jpg" alt="등불 아래 편지를 쓰는 여우를 오리와 곰이 지켜보고 있다." width="1024" height="1536" loading="lazy" decoding="async">
             </picture>
             <figcaption><p class="eyebrow"><span aria-hidden="true">✦</span> 오늘의 동화 공방</p><p>주인공이 달라지면<br>어떤 이야기가 될까요?</p></figcaption>
@@ -204,9 +207,12 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div><a class="footer-brand" href="#top"><img src="brand-icon.png" alt="" width="30" height="30">우동한사발</a><p>어른의 하루 끝에 포근한 이야기를 짓습니다.</p></div>
+      <div><a class="footer-brand" href="#top"><img src="brand-icon.png?v=2" alt="" width="30" height="30">우동한사발</a><p>어른의 하루 끝에 포근한 이야기를 짓습니다.</p></div>
       <nav aria-label="하단 메뉴"><a href="#about">우리 이야기</a><a href="#books">동화 책장</a><a href="#make">동화 짓기</a></nav>
-      <span class="copyright">© 2026 A Bowl of Udon</span>
+      <div class="footer-credits">
+        <span>© 2026 우동한사발 (A Bowl of Udon). All rights reserved.</span>
+        <span>Developed By Eungyu Lee</span>
+      </div>
     </div>
   </footer>
 
@@ -216,7 +222,7 @@
         <div><p class="eyebrow" id="reader-label">우동한사발 동화</p><h2 id="reader-title"></h2></div>
         <form method="dialog"><button type="submit" class="close" aria-label="동화 닫기">×</button></form>
       </header>
-      <div id="reader-text" class="reader-spread" aria-label="펼쳐진 동화책">
+      <div id="reader-text" class="reader-spread" role="region" aria-label="동화 본문" tabindex="0">
         <div class="reader-page reader-left">
           <div class="reader-cover" id="reader-cover">
             <img id="reader-art" class="reader-art" src="key.jpg" alt="" width="724" height="724" loading="lazy">
