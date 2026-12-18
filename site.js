@@ -53,7 +53,7 @@ function showScene(index) {
 function syncSceneTimer() {
   window.clearInterval(sceneTimer);
   if (autoplay && heroVisible && !pointerOverHero && !hero.matches(':focus-within') && !document.hidden) {
-    sceneTimer = window.setInterval(() => showScene((currentScene + 1) % scenes.length), 7600);
+    sceneTimer = window.setInterval(() => showScene((currentScene + 1) % scenes.length), 2000);
   }
 }
 
