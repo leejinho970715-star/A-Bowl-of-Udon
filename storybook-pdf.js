@@ -41,7 +41,7 @@ function asBase64(bytes) {
   return btoa(binary);
 }
 
-export function createStorybookPdf(jsPDF, fontData, illustration, book) {
+export function createStorybookPdf(jsPDF, fontData, illustrations, book) {
   const doc = new jsPDF({ format: 'a5', unit: 'pt', compress: true, putOnlyUsedFonts: true });
   doc.addFileToVFS(fontName, fontData);
   doc.addFont(fontName, 'Nanum Myeongjo', 'normal');
@@ -53,6 +53,7 @@ export function createStorybookPdf(jsPDF, fontData, illustration, book) {
   const height = doc.internal.pageSize.getHeight();
   const margin = 44;
   const bottom = height - 53;
+  const lineHeight = 20;
   const font = doc.getFont().metadata;
   let fallbackCanvas;
 
@@ -141,7 +142,7 @@ export function createStorybookPdf(jsPDF, fontData, illustration, book) {
   doc.setDrawColor(...theme.accent).setLineWidth(.85).roundedRect(15, 15, width - 30, height - 30, 14, 14);
   const artSize = width - 66;
   doc.setFillColor(...cream).roundedRect(29, 29, artSize + 8, artSize + 8, 8, 8, 'F');
-  doc.addImage(illustration, 'JPEG', 33, 33, artSize, artSize, 'story-art');
+  doc.addImage(illustrations.cover, 'JPEG', 33, 33, artSize, artSize, 'cover-art');
   draw('우동한사발 · 나만의 동화', width / 2, 418, 12, [243, 207, 156], 'center');
   const coverLines = wrap(book.title, 27, width - 74);
   coverLines.forEach((line, index) => draw(line, width / 2, 458 + 34 * index, 27, cream, 'center'));
@@ -171,27 +172,26 @@ export function createStorybookPdf(jsPDF, fontData, illustration, book) {
     doc.setDrawColor(...theme.accent).setLineWidth(.7).line(width / 2 - 17, cursor - 13, width / 2 + 17, cursor - 13);
     cursor += 14;
 
-    if (index === 0) {
-      const insideSize = 130;
-      const artX = (width - insideSize) / 2;
-      doc.setFillColor(251, 231, 202).roundedRect(artX - 5, cursor - 5, insideSize + 10, insideSize + 10, 7, 7, 'F');
-      doc.addImage(illustration, 'JPEG', artX, cursor, insideSize, insideSize, 'story-art');
-      cursor += insideSize + 32;
-    }
+    const insideSize = 128;
+    const artX = (width - insideSize) / 2;
+    doc.setFillColor(251, 231, 202).roundedRect(artX - 5, cursor - 5, insideSize + 10, insideSize + 10, 7, 7, 'F');
+    doc.addImage(illustrations.chapters[index], 'JPEG', artX, cursor, insideSize, insideSize, `chapter-art-${number}`);
+    cursor += insideSize + 32;
 
     for (const { text, personal } of chapter.paragraphs) {
       const inset = personal ? 12 : 0;
       const lines = wrap(text, 13, width - 2 * margin - inset);
       for (const [lineIndex, line] of lines.entries()) {
-        const needsTwoLines = lineIndex === 0 && lines.length > 1;
-        if (cursor + (needsTwoLines ? 22 : 0) > bottom) cursor = addPaper(number, true);
+        const remainingLines = lines.length - lineIndex;
+        const needsTwoLines = remainingLines === 2 || (lineIndex === 0 && remainingLines > 1);
+        if (cursor + (needsTwoLines ? lineHeight : 0) > bottom) cursor = addPaper(number, true);
         if (personal && line) {
           doc.setDrawColor(...theme.accent).setLineWidth(1.35).line(margin, cursor - 13, margin, cursor + 7);
         }
         draw(line, margin + inset, cursor, 13, personal ? softInk : ink);
-        cursor += line ? 22 : 13;
+        cursor += line ? lineHeight : 13;
       }
-      cursor += 13;
+      cursor += 11;
     }
 
     if (index === book.chapters.length - 1 && cursor <= bottom) {
@@ -210,8 +210,12 @@ export async function downloadStorybook(book) {
     throw error;
   });
   if (!Object.hasOwn(themes, book.art)) throw new Error('Unknown story illustration.');
-  const [[jsPDF, fontData], illustration] = await Promise.all([pdfAssets, readAsset(`./${book.art}`)]);
-  const file = createStorybookPdf(jsPDF, fontData, illustration, book);
+  const [[jsPDF, fontData], cover, chapters] = await Promise.all([
+    pdfAssets,
+    readAsset(`./${book.cover}`),
+    Promise.all(book.chapters.map(({ illustration }) => readAsset(`./${illustration}`)))
+  ]);
+  const file = createStorybookPdf(jsPDF, fontData, { cover, chapters }, book);
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
   const filename = book.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '').trim() || '우동한사발 동화';

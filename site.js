@@ -188,6 +188,7 @@ const download = document.getElementById('save-tale');
 const rewriteLink = document.getElementById('rewrite-tale');
 const exportStatus = document.getElementById('reader-status');
 const readerCover = document.getElementById('reader-cover');
+const readerLeftIllustration = document.getElementById('reader-left-illustration');
 const readerIllustration = document.getElementById('reader-illustration');
 const leftCopy = document.getElementById('left-copy');
 const rightCopy = document.getElementById('right-copy');
@@ -211,8 +212,13 @@ function pagesPerView() {
   return narrowReader.matches ? 1 : 2;
 }
 
-function renderPassage(element, index) {
+function renderPassage(element, index, figure) {
   const page = activePages[index];
+  const picture = activeEdition && page?.illustration;
+  figure.hidden = !picture;
+  if (picture && figure.firstElementChild.getAttribute('src') !== picture) {
+    figure.firstElementChild.src = picture;
+  }
   if (!activeEdition || !page) {
     element.textContent = page ?? '';
     return;
@@ -240,11 +246,10 @@ function renderPages() {
   rightPage.hidden = single && opening;
   readerCover.hidden = !opening;
   leftCopy.hidden = single || opening;
-  renderPassage(leftCopy, leftIndex);
+  renderPassage(leftCopy, single ? -1 : leftIndex, readerLeftIllustration);
   leftFolio.textContent = opening ? '' : String(leftIndex + 1);
   rightCopy.hidden = rightIndex < 0 || rightIndex >= activePages.length;
-  renderPassage(rightCopy, rightIndex);
-  readerIllustration.hidden = !activeEdition || rightIndex !== 0;
+  renderPassage(rightCopy, rightIndex, readerIllustration);
   rightFolio.textContent = rightCopy.hidden ? '' : String(rightIndex + 1);
   readerEnd.hidden = !rightCopy.hidden;
   const total = Math.ceil((activePages.length + 1) / step);
@@ -330,12 +335,11 @@ function openReader({ title, art, label, paragraphs, sourceId, edition }) {
   reader.classList.toggle('personal-reader', Boolean(activeEdition));
   readerTitle.textContent = title;
   document.getElementById('cover-title').textContent = title;
-  document.getElementById('reader-art').src = art;
+  document.getElementById('reader-art').src = edition?.cover ?? art;
   document.getElementById('cover-series').hidden = !activeEdition;
   const byline = document.getElementById('cover-byline');
   byline.hidden = !activeEdition;
   byline.textContent = edition?.character ?? '';
-  if (activeEdition) document.getElementById('reader-inside-art').src = art;
   document.getElementById('reader-label').textContent = label;
   renderPages();
   rewriteLink.hidden = !sourceId;
@@ -428,7 +432,8 @@ form.addEventListener('submit', (event) => {
   }
 
   const story = stories[origin.value];
-  const character = story?.viewpoints[form.elements.viewpoint?.value];
+  const viewpoint = form.elements.viewpoint?.value;
+  const character = story?.viewpoints[viewpoint];
   if (!character) return;
 
   const nextChoice = choice.value.trim();
@@ -436,7 +441,7 @@ form.addEventListener('submit', (event) => {
     title: character.title,
     art: story.art,
     label: `〈${story.title}〉 · ${character.name}의 시선`,
-    edition: { character: character.name, chapters: composeStoryChapters(character, remembered, nextChoice) }
+    edition: composeIllustratedEdition(character, viewpoint, remembered, nextChoice)
   });
 });
 
@@ -448,7 +453,7 @@ download.addEventListener('click', async () => {
   exportStatus.hidden = false;
   exportStatus.textContent = '표지와 삽화를 담고 있어요.';
   try {
-    const { downloadStorybook } = await import('./storybook-pdf.js?v=2');
+    const { downloadStorybook } = await import('./storybook-pdf.js?v=3');
     await downloadStorybook(edition);
     if (activeEdition === edition) exportStatus.textContent = 'PDF 다운로드를 시작했어요.';
   } catch (error) {

@@ -202,13 +202,19 @@ const stories = {
   }
 };
 
-function composeStoryChapters(character, memory, choice) {
-  return character.chapters.map(({ title, paragraphs }) => ({
-    title,
-    paragraphs: paragraphs.map((paragraph) => {
-      if (typeof paragraph === 'string') return { text: paragraph };
-      if (paragraph.input === 'memory') return { text: `“${memory}”`, personal: true };
-      return { text: choice || paragraph.fallback, personal: Boolean(choice) };
-    })
-  }));
+function composeIllustratedEdition(character, viewpoint, memory, choice) {
+  const directory = `story-art/${viewpoint}`;
+  return {
+    character: character.name,
+    cover: `${directory}/cover.jpg`,
+    chapters: character.chapters.map(({ title, paragraphs }, index) => ({
+      title,
+      illustration: `${directory}/${index + 1}.jpg`,
+      paragraphs: paragraphs.map((paragraph) => {
+        if (typeof paragraph === 'string') return { text: paragraph };
+        if (paragraph.input === 'memory') return { text: `“${memory}”`, personal: true };
+        return { text: choice || paragraph.fallback, personal: Boolean(choice) };
+      })
+    }))
+  };
 }
