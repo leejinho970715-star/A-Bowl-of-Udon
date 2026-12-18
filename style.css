@@ -242,8 +242,20 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
 .reader-cover { position: relative; display: grid; align-items: end; min-height: min(43vh, 340px); isolation: isolate; overflow: hidden; padding: 1rem; border-radius: 7px; color: #fff4df; background: #503b41; box-shadow: 0 5px 15px #64422755; }
 .reader-cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #2d211ef5, #2d211e00 56%); }
 .reader-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-.reader-cover > span { font: 700 clamp(1.25rem, 3.7vw, 2.15rem)/1.15 var(--serif); letter-spacing: -.065em; padding: .2rem .1rem; }
+.reader-cover-heading { display: grid; gap: .4rem; padding: .2rem .1rem; }
+#cover-title { font: 700 clamp(1.25rem, 3.7vw, 2.15rem)/1.15 var(--serif); letter-spacing: -.065em; word-break: keep-all; overflow-wrap: anywhere; }
+#cover-series, #cover-byline { font: 700 .7rem/1.4 var(--sans); color: #f4d6a2; }
+#cover-series { letter-spacing: .08em; }
+.personal-reader .reader-spread { border-color: #8e5238; background: #e8cfa5; }
+.personal-reader .reader-left { background-image: linear-gradient(90deg, #f2dcb4, #fff1d8 18%, #fff5e2 88%, #c7a573); }
+.personal-reader .reader-right { background-image: linear-gradient(90deg, #c7a573, #fff1d8 9%, #fff5e2 58%, #f4e4c6); }
+.personal-reader .reader-cover { border: 1px solid #aa744e; border-radius: 21px 11px 25px 9px; }
+.personal-reader .reader-cover::after { background: linear-gradient(0deg, #252034 3%, #302331eb 21%, #2e23335c 49%, transparent 69%); }
+.personal-reader .reader-cover-heading { border: 1px solid #f0d1a27f; border-radius: 15px 9px 18px 8px; background: #312431b3; padding: .65rem .75rem; }
+.reader-illustration { justify-self: center; width: min(100%, 145px); margin: 0 0 1rem; padding: 4px; border-radius: 15px 9px 14px 8px; background: #fff8ea; box-shadow: 0 4px 12px #7b51362f; }
+.reader-illustration img { width: 100%; height: auto; border-radius: 12px 6px 11px 5px; }
 .page-copy, .turning-leaf { font: 700 clamp(1rem, 1.7vw, 1.2rem)/1.94 var(--serif); overflow-wrap: anywhere; white-space: pre-wrap; }
+.personal-passage { border-left: 2px solid #bf8057; padding: .5em .75em; border-radius: 2px 10px 13px 2px; background: #f8e5ce; color: #653d2b; }
 .folio { position: absolute; bottom: .55rem; color: #735a40; font: 700 .8rem/1.4 var(--serif); }
 .reader-left .folio { left: 1rem; }
 .reader-right .folio { right: 1rem; }
@@ -255,6 +267,8 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
 .reader-controls p, .reader-hint { min-width: 5rem; text-align: center; color: #f5dbb7; font-size: .78rem; }
 .reader-hint { margin-top: .35rem; }
 .reader-actions .button { min-height: 42px; }
+.reader-actions .button:disabled { opacity: .75; cursor: wait; }
+.reader-status { margin-top: .35rem; color: #f5dbb7; text-align: center; font-size: .76rem; }
 .noscript { text-align: center; padding: 1rem; }
 
 @media (max-width: 880px) {
@@ -310,12 +324,13 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
 @media (max-width: 680px), (max-width: 940px) and (max-height: 500px) {
   .reader { width: min(560px, calc(100% - 20px)); max-height: calc(100% - 16px); max-height: calc(100dvh - 16px); overflow: hidden; }
   .reader-shell { display: flex; flex-direction: column; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: hidden; }
-  .reader-top, .reader-controls, .reader-hint, .reader-actions { flex: none; }
+  .reader-top, .reader-controls, .reader-hint, .reader-actions, .reader-status { flex: none; }
   .reader-top { padding-bottom: .55rem; }
   .reader-top h2 { font-size: clamp(1.35rem, 5vw, 1.95rem); }
   .reader-top .eyebrow { font-size: .68rem; letter-spacing: .1em; overflow-wrap: anywhere; }
   .reader-spread { grid-template-columns: 1fr; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #f6e3bf; }
   .reader-left, .reader-right { border-radius: 8px; background-image: linear-gradient(105deg, #f1ddb8, transparent 18%, #fff3de 80%, #f3dfbc); }
+  .personal-reader :is(.reader-left, .reader-right) { background-image: linear-gradient(105deg, #f1ddb8, #fff3de 22%, #fff3de 83%, #f3dfbc); }
   .reader-page { min-height: clamp(185px, 34svh, 320px); padding: 1.15rem 1rem 1.55rem; }
   .reader-left { min-height: 0; padding: .55rem; }
   .reader-cover { justify-self: center; width: min(100%, 46svh); aspect-ratio: 1; min-height: 0; }

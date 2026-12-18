@@ -162,7 +162,9 @@ const leftPage = readerText.querySelector('.reader-left');
 const rightPage = readerText.querySelector('.reader-right');
 const download = document.getElementById('save-tale');
 const rewriteLink = document.getElementById('rewrite-tale');
+const exportStatus = document.getElementById('reader-status');
 const readerCover = document.getElementById('reader-cover');
+const readerIllustration = document.getElementById('reader-illustration');
 const leftCopy = document.getElementById('left-copy');
 const rightCopy = document.getElementById('right-copy');
 const leftFolio = document.getElementById('left-folio');
@@ -174,6 +176,7 @@ const nextPage = document.getElementById('next-page');
 const turningLeaf = document.getElementById('turning-leaf');
 const narrowReader = window.matchMedia('(max-width: 680px), (max-width: 940px) and (max-height: 500px)');
 let activeStoryId;
+let activeEdition;
 let activeParagraphs = [];
 let currentLeaf = 0;
 let turnMotion;
@@ -196,9 +199,12 @@ function renderPages() {
   readerCover.hidden = !opening;
   leftCopy.hidden = single || opening;
   leftCopy.textContent = activeParagraphs[leftIndex] ?? '';
+  leftCopy.classList.toggle('personal-passage', Boolean(activeEdition && leftIndex === 2));
   leftFolio.textContent = opening ? '' : String(leftIndex + 1);
   rightCopy.hidden = rightIndex < 0 || rightIndex >= activeParagraphs.length;
   rightCopy.textContent = activeParagraphs[rightIndex] ?? '';
+  rightCopy.classList.toggle('personal-passage', Boolean(activeEdition && rightIndex === 2));
+  readerIllustration.hidden = !activeEdition || rightIndex !== 0;
   rightFolio.textContent = rightCopy.hidden ? '' : String(rightIndex + 1);
   readerEnd.hidden = !rightCopy.hidden;
   const total = Math.ceil((activeParagraphs.length + 1) / step);
@@ -275,17 +281,28 @@ reader.addEventListener('close', () => {
   gestureStart = undefined;
 });
 
-function openReader({ title, art, label, paragraphs, sourceId }) {
+function openReader({ title, art, label, paragraphs, sourceId, edition }) {
   activeStoryId = sourceId;
+  activeEdition = edition ? { title, art, label, paragraphs, ...edition } : null;
   activeParagraphs = paragraphs;
   currentLeaf = 0;
+  reader.classList.toggle('personal-reader', Boolean(activeEdition));
   readerTitle.textContent = title;
   document.getElementById('cover-title').textContent = title;
   document.getElementById('reader-art').src = art;
+  document.getElementById('cover-series').hidden = !activeEdition;
+  const byline = document.getElementById('cover-byline');
+  byline.hidden = !activeEdition;
+  byline.textContent = edition?.character ?? '';
+  if (activeEdition) document.getElementById('reader-inside-art').src = art;
   document.getElementById('reader-label').textContent = label;
   renderPages();
   rewriteLink.hidden = !sourceId;
   download.hidden = Boolean(sourceId);
+  download.disabled = false;
+  download.firstChild.textContent = 'PDF로 저장하기 ';
+  exportStatus.hidden = true;
+  exportStatus.textContent = '';
   reader.showModal();
   reader.scrollTop = 0;
   readerText.scrollTop = 0;
@@ -378,6 +395,7 @@ form.addEventListener('submit', (event) => {
     title: character.title,
     art: story.art,
     label: `〈${story.title}〉 · ${character.name}의 시선`,
+    edition: { original: story.title, character: character.name },
     paragraphs: [
       character.opening,
       character.bridge,
@@ -387,14 +405,24 @@ form.addEventListener('submit', (event) => {
   });
 });
 
-download.addEventListener('click', () => {
-  const label = document.getElementById('reader-label').textContent;
-  const contents = [readerTitle.textContent, label, ...activeParagraphs, '우동한사발 · 나만의 다음 장'].join('\n\n');
-  const file = new Blob(['\ufeff', contents], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${readerTitle.textContent}.txt`;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+download.addEventListener('click', async () => {
+  const edition = activeEdition;
+  if (!edition || download.disabled) return;
+  download.disabled = true;
+  download.firstChild.textContent = 'PDF 만드는 중… ';
+  exportStatus.hidden = false;
+  exportStatus.textContent = '표지와 삽화를 담고 있어요.';
+  try {
+    const { downloadStorybook } = await import('./storybook-pdf.js?v=1');
+    await downloadStorybook(edition);
+    if (activeEdition === edition) exportStatus.textContent = 'PDF 다운로드를 시작했어요.';
+  } catch (error) {
+    if (activeEdition === edition) exportStatus.textContent = 'PDF를 만들지 못했어요. 잠시 후 다시 시도해 주세요.';
+    console.error('Storybook export failed', error);
+  } finally {
+    if (activeEdition === edition) {
+      download.disabled = false;
+      download.firstChild.textContent = 'PDF로 저장하기 ';
+    }
+  }
 });

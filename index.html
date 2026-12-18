@@ -8,17 +8,18 @@
   <title>우동한사발 | 어른동화 읽기와 다시 쓰기 소모임</title>
   <meta name="description" content="우동한사발은 동화를 함께 읽고 다시 쓰는 어른들의 소모임입니다. 세 편의 창작 동화를 읽고 다른 인물의 시선에 내 경험을 더해 새 이야기를 짓습니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://leejinho970715-star.github.io/A-Bowl-of-Udon/">
+  <meta name="google-site-verification" content="4gqcY8VKXoFV2Ivc0zIj8YERD2zuq1ypm4NwhUWCjb8">
+  <link rel="canonical" href="https://a-bowl-of-udon.vercel.app/">
   <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
   <link rel="icon" href="brand-icon.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" sizes="180x180">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="우동한사발">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:url" content="https://leejinho970715-star.github.io/A-Bowl-of-Udon/">
+  <meta property="og:url" content="https://a-bowl-of-udon.vercel.app/">
   <meta property="og:title" content="우동한사발 — 하루 끝에 만나는 어른동화">
   <meta property="og:description" content="세 편의 창작 동화를 읽고, 다른 인물의 시선과 내 경험으로 다시 써 보세요.">
-  <meta property="og:image" content="https://leejinho970715-star.github.io/A-Bowl-of-Udon/share-udon.jpg">
+  <meta property="og:image" content="https://a-bowl-of-udon.vercel.app/share-udon.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="우동한사발 — 하루 끝에 만나는 어른동화">
   <meta name="twitter:description" content="동화를 읽고, 다른 인물의 시선과 내 경험으로 새 이야기를 지어요.">
-  <meta name="twitter:image" content="https://leejinho970715-star.github.io/A-Bowl-of-Udon/share-udon.jpg">
+  <meta name="twitter:image" content="https://a-bowl-of-udon.vercel.app/share-udon.jpg">
   <meta name="twitter:image:alt" content="따뜻한 우동 한 그릇 앞에 모인 곰, 여우, 오리와 우동한사발 제목">
   <script type="application/ld+json">
     {
@@ -34,20 +35,20 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://leejinho970715-star.github.io/A-Bowl-of-Udon/#website",
-          "url": "https://leejinho970715-star.github.io/A-Bowl-of-Udon/",
+          "@id": "https://a-bowl-of-udon.vercel.app/#website",
+          "url": "https://a-bowl-of-udon.vercel.app/",
           "name": "우동한사발",
           "alternateName": "A Bowl of Udon",
           "inLanguage": "ko",
-          "publisher": { "@id": "https://leejinho970715-star.github.io/A-Bowl-of-Udon/#organization" }
+          "publisher": { "@id": "https://a-bowl-of-udon.vercel.app/#organization" }
         },
         {
           "@type": "Organization",
-          "@id": "https://leejinho970715-star.github.io/A-Bowl-of-Udon/#organization",
-          "url": "https://leejinho970715-star.github.io/A-Bowl-of-Udon/",
+          "@id": "https://a-bowl-of-udon.vercel.app/#organization",
+          "url": "https://a-bowl-of-udon.vercel.app/",
           "name": "우동한사발",
           "alternateName": "A Bowl of Udon",
-          "logo": "https://leejinho970715-star.github.io/A-Bowl-of-Udon/brand-icon.png"
+          "logo": "https://a-bowl-of-udon.vercel.app/brand-icon.png"
         }
       ]
     }
@@ -55,9 +56,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6.1">
+  <link rel="stylesheet" href="style.css?v=7">
   <script src="stories.js?v=2" defer></script>
-  <script src="site.js?v=6" defer></script>
+  <script src="site.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -238,12 +239,19 @@
         <div class="reader-page reader-left">
           <div class="reader-cover" id="reader-cover">
             <img id="reader-art" class="reader-art" src="key.jpg" alt="" width="724" height="724" loading="lazy">
-            <span id="cover-title" aria-hidden="true"></span>
+            <div class="reader-cover-heading" aria-hidden="true">
+              <span class="reader-cover-series" id="cover-series" hidden>우동한사발 · 나만의 동화</span>
+              <span id="cover-title"></span>
+              <span id="cover-byline" hidden></span>
+            </div>
           </div>
           <p class="page-copy" id="left-copy" hidden></p>
           <span class="folio" id="left-folio" aria-hidden="true"></span>
         </div>
         <div class="reader-page reader-right">
+          <figure class="reader-illustration" id="reader-illustration" hidden>
+            <img id="reader-inside-art" src="key.jpg" alt="" width="724" height="724" loading="lazy">
+          </figure>
           <p class="page-copy" id="right-copy"></p>
           <span id="reader-end" class="reader-end" hidden><span aria-hidden="true">✦</span> 끝</span>
           <span class="folio" id="right-folio" aria-hidden="true"></span>
@@ -258,8 +266,9 @@
       <p class="reader-hint">화살표 또는 옆으로 밀어서 페이지를 넘겨 보세요.</p>
       <div class="reader-actions">
         <a id="rewrite-tale" href="#tale-form" class="button primary" hidden>이 동화 다시 쓰기 <span aria-hidden="true">↗</span></a>
-        <button id="save-tale" type="button" class="button primary" hidden>동화 저장하기 <span aria-hidden="true">↓</span></button>
+        <button id="save-tale" type="button" class="button primary" hidden>PDF로 저장하기 <span aria-hidden="true">↓</span></button>
       </div>
+      <p class="reader-status" id="reader-status" role="status" hidden></p>
     </div>
   </dialog>
   <noscript><p class="noscript">동화를 펼치려면 브라우저에서 자바스크립트를 활성화해 주세요.</p></noscript>
