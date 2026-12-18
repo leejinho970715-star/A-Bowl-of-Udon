@@ -151,9 +151,11 @@ h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); letter-spacing: -.075em; }
 
 .make { background: linear-gradient(105deg, #fcf6e9b0, #fff7ecd9 50%, #f7ead480), url('workshop-bg.jpg') 50% 52% / cover, var(--paper); }
 .make-grid { display: grid; grid-template-columns: .85fr 1.15fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 45px #6f4a2524; }
-.make-intro { min-width: 0; display: grid; align-items: center; background: radial-gradient(ellipse at 55% 50%, #654536, #261e27 77%); color: #fff1da; }
+.make-intro { min-width: 0; display: grid; background: #211922; color: #fff1da; }
 .make-illustration { position: relative; isolation: isolate; margin: 0; }
 .make-illustration picture, .make-illustration img { display: block; width: 100%; height: auto; }
+.make-illustration picture { position: relative; }
+.make-illustration picture::after { content: ''; position: absolute; inset: auto 0 0; height: 24px; background: linear-gradient(0deg, #211922, transparent); pointer-events: none; }
 .make-illustration figcaption { position: absolute; inset: auto 0 0; padding: clamp(2.3rem, 6vw, 4rem) clamp(1.35rem, 3.5vw, 2.35rem) clamp(1.2rem, 3.5vw, 2.25rem); background: linear-gradient(0deg, #211922f6 7%, #211922c7 52%, transparent); }
 .make-intro p:last-child { margin-top: .65rem; font: 700 clamp(1.7rem, 3.4vw, 2.65rem)/1.28 var(--serif); letter-spacing: -.055em; }
 .tale-form { padding: clamp(1.45rem, 4.4vw, 3.75rem); background: #fffaf0; }
