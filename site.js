@@ -147,10 +147,11 @@ document.getElementById('new-quote').addEventListener('click', () => {
   document.getElementById('quote-source').textContent = `〈${story.title}〉에서`;
   quoteMotion?.cancel();
   if (!reducedMotion.matches) {
-    quoteMotion = document.querySelector('.quote-live').animate([
-      { opacity: .2, transform: 'translateY(9px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 480, easing: 'ease-out' });
+    quoteMotion = document.querySelector('.quote-note').animate([
+      { opacity: .25, transform: 'translateY(16px) rotate(2.5deg) scale(.985)' },
+      { opacity: 1, transform: 'translateY(-3px) rotate(-1.4deg) scale(1)', offset: .7 },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 570, easing: 'cubic-bezier(.2, .7, .25, 1)' });
   }
 });
 
@@ -273,6 +274,19 @@ function openReader({ title, art, label, paragraphs, sourceId }) {
 }
 
 document.querySelectorAll('[data-story]').forEach((button) => {
+  const card = button.closest('.book');
+  card.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch' || reducedMotion.matches) return;
+    const bounds = card.getBoundingClientRect();
+    const horizontal = (event.clientX - bounds.left) / bounds.width - .5;
+    const vertical = (event.clientY - bounds.top) / bounds.height - .5;
+    button.style.setProperty('--card-pitch', `${-vertical * 8}deg`);
+    button.style.setProperty('--card-yaw', `${horizontal * 9}deg`);
+  });
+  card.addEventListener('pointerleave', () => {
+    button.style.removeProperty('--card-pitch');
+    button.style.removeProperty('--card-yaw');
+  });
   button.addEventListener('click', () => {
     const sourceId = button.dataset.story;
     openReader({ ...stories[sourceId], label: '우동한사발 동화', sourceId });

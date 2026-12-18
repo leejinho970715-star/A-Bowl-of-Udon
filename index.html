@@ -55,9 +55,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="stories.js?v=2" defer></script>
-  <script src="site.js?v=2" defer></script>
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -127,19 +127,19 @@
         <div class="book-grid">
           <article class="book" data-reveal>
             <button type="button" class="book-trigger" data-story="key" aria-label="주머니 속의 열쇠 읽기">
-              <span class="book-cover"><img src="key.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">01</span></span>
+              <span class="book-cover"><span class="book-jacket"><img src="key.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">01</span></span></span>
               <span class="book-info"><span class="book-topic">놓아주기 · 3분</span><span class="book-title">주머니 속의 열쇠</span><span class="book-summary">사라진 집의 열쇠를 아직 간직한 여우가 돌아오는 길.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
           <article class="book" data-reveal>
             <button type="button" class="book-trigger" data-story="rain" aria-label="우산 속에 내리는 비 읽기">
-              <span class="book-cover"><img src="rain.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">02</span></span>
+              <span class="book-cover"><span class="book-jacket"><img src="rain.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">02</span></span></span>
               <span class="book-info"><span class="book-topic">솔직해지기 · 3분</span><span class="book-title">우산 속에 내리는 비</span><span class="book-summary">웃는 얼굴 뒤에 구름을 데리고 다니는 오리의 퇴근길.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
           <article class="book" data-reveal>
             <button type="button" class="book-trigger" data-story="star" aria-label="별을 반납하는 밤 읽기">
-              <span class="book-cover"><img src="star.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">03</span></span>
+              <span class="book-cover"><span class="book-jacket"><img src="star.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">03</span></span></span>
               <span class="book-info"><span class="book-topic">다시 시작하기 · 3분</span><span class="book-title">별을 반납하는 밤</span><span class="book-summary">오래 빌려 온 별 하나를 하늘에 돌려주러 가는 곰.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
@@ -152,19 +152,26 @@
       <div class="wrap sentence-inner" data-reveal>
         <span class="sentence-star" aria-hidden="true">✦</span>
         <h2 id="sentence-title" class="eyebrow">한 문장 보관함</h2>
-        <div class="quote-live" aria-live="polite" aria-atomic="true">
-          <blockquote id="quote">“오늘 돌아갈 곳의 열쇠는 이미 다른 주머니에 있었다.”</blockquote>
-          <p id="quote-source">〈주머니 속의 열쇠〉에서</p>
+        <div class="quote-stack" aria-live="polite" aria-atomic="true">
+          <figure class="quote-note">
+            <blockquote id="quote">“오늘 돌아갈 곳의 열쇠는 이미 다른 주머니에 있었다.”</blockquote>
+            <figcaption id="quote-source">〈주머니 속의 열쇠〉에서</figcaption>
+          </figure>
         </div>
-        <button id="new-quote" class="button outline" type="button">다른 문장 꺼내기 <span aria-hidden="true">↻</span></button>
+        <button id="new-quote" class="button outline" type="button">다른 문장 뽑기 <span aria-hidden="true">↻</span></button>
       </div>
     </section>
 
     <section id="make" class="make section" aria-labelledby="make-title">
       <div class="wrap make-grid" data-reveal>
         <div class="make-intro">
-          <img src="cover.jpg" alt="우동 그릇 둘레에 모인 곰과 여우와 오리. 면발로 그린 우동한사발 로고." width="640" height="640" loading="lazy">
-          <div><p class="eyebrow"><span aria-hidden="true">✦</span> 오늘의 동화 공방</p><p>주인공이 달라지면<br>어떤 이야기가 될까요?</p></div>
+          <figure class="make-illustration">
+            <picture>
+              <source media="(max-width: 680px)" srcset="workshop-wide.jpg" width="1536" height="1024">
+              <img src="workshop-portrait.jpg" alt="등불 아래 편지를 쓰는 여우를 오리와 곰이 지켜보고 있다." width="1024" height="1536" loading="lazy" decoding="async">
+            </picture>
+            <figcaption><p class="eyebrow"><span aria-hidden="true">✦</span> 오늘의 동화 공방</p><p>주인공이 달라지면<br>어떤 이야기가 될까요?</p></figcaption>
+          </figure>
         </div>
         <form id="tale-form" class="tale-form">
           <p class="eyebrow ink"><span aria-hidden="true">✧</span> 동화 만들기</p>
