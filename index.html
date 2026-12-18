@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf4e8">
+  <meta name="description" content="동화 속 사건을 다른 인물의 눈으로 바라보고, 내 경험을 더해 새로운 이야기를 짓는 어른동화 소모임 우동한사발.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="우동한사발 — 하루 끝에 만나는 어른동화">
+  <meta property="og:description" content="세 편의 창작 동화를 읽고, 다른 인물의 시선과 내 경험으로 다시 써 보세요.">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/A-Bowl-of-Udon/cover.jpg">
+  <title>우동한사발 — 하루 끝에 만나는 어른동화</title>
+  <link rel="icon" href="cover.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="stories.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="우동한사발 홈">
+        <span class="brand-icon" aria-hidden="true"><i></i></span>
+        <span class="brand-name">우동한사발<span lang="en">A BOWL OF UDON</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+      <nav id="site-nav" aria-label="주 메뉴">
+        <a href="#about">우리 이야기</a>
+        <a href="#books">동화 책장</a>
+        <a href="#sentences">한 문장</a>
+      </nav>
+      <a class="button small nav-cta" href="#make">나만의 동화 짓기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img id="hero-art" class="hero-art" src="hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> 어른을 위한 동화 소모임</p>
+          <h1 id="hero-title">하루의 끝에,<br>동화 한 사발</h1>
+          <p id="hero-description" class="hero-description">어른이 되어 다시 읽는 동화.<br>다른 인물의 눈으로 보고, 내 경험으로 다시 써요.</p>
+          <a id="hero-primary" class="button honey" href="#books">동화 펼쳐보기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-bottom">
+          <div class="scene-controls" aria-label="배너 장면 선택">
+            <button type="button" data-scene="0" aria-label="첫 번째 장면, 우동집 안" aria-pressed="true"><span></span></button>
+            <button type="button" data-scene="1" aria-label="두 번째 장면, 비 내리는 골목" aria-pressed="false"><span></span></button>
+          </div>
+          <a class="down" href="#about" aria-label="우리 이야기로 이동">↓</a>
+          <span class="hero-caption" aria-hidden="true" id="hero-caption">밤에만 문을 여는 우동집</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="wrap about-inner">
+        <div class="about-copy">
+          <p class="eyebrow ink"><span aria-hidden="true">✦</span> 우리 이야기</p>
+          <h2>같은 장면에서<br>다른 이야기가 시작돼요.</h2>
+          <p>우동한사발은 동화를 함께 읽고 다시 쓰는 어른들의 소모임입니다. 같은 장면도 누가 바라보느냐에 따라 달라져요. 그 장면에 각자의 기억을 더하고, 새롭게 쓴 이야기를 함께 나눕니다.</p>
+        </div>
+        <div class="about-notes">
+          <div><span aria-hidden="true">✧</span><div><h3>다른 자리에 서서 읽어요</h3><p>여우가 떠난 뒤, 우동집 주인은 어떤 생각을 했을까요? 곁에 있던 인물의 시선으로 사건을 다시 바라봅니다.</p></div></div>
+          <div><span aria-hidden="true">☾</span><div><h3>내 경험을 다음 장에 더해요</h3><p>동화 속 한 장면에서 떠오른 내 기억을 적어 봅니다. 그 기억을 지닌 인물이 어떤 선택을 할지 상상해 봐요.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="books" class="books section" aria-labelledby="books-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow ink"><span aria-hidden="true">✦</span> 동화 책장</p>
+          <h2 id="books-title">오늘 밤의 이야기</h2>
+          <p>마음이 가는 표지를 골라 한 편을 읽어 보세요.</p>
+        </div>
+        <div class="book-grid">
+          <article class="book">
+            <button type="button" class="book-trigger" data-story="key" aria-label="주머니 속의 열쇠 읽기">
+              <span class="book-cover"><img src="key.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">01</span></span>
+              <span class="book-info"><span class="book-topic">놓아주기 · 3분</span><span class="book-title">주머니 속의 열쇠</span><span class="book-summary">사라진 집의 열쇠를 아직 간직한 여우가 돌아오는 길.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
+            </button>
+          </article>
+          <article class="book">
+            <button type="button" class="book-trigger" data-story="rain" aria-label="우산 속에 내리는 비 읽기">
+              <span class="book-cover"><img src="rain.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">02</span></span>
+              <span class="book-info"><span class="book-topic">솔직해지기 · 3분</span><span class="book-title">우산 속에 내리는 비</span><span class="book-summary">웃는 얼굴 뒤에 구름을 데리고 다니는 오리의 퇴근길.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
+            </button>
+          </article>
+          <article class="book">
+            <button type="button" class="book-trigger" data-story="star" aria-label="별을 반납하는 밤 읽기">
+              <span class="book-cover"><img src="star.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">03</span></span>
+              <span class="book-info"><span class="book-topic">다시 시작하기 · 3분</span><span class="book-title">별을 반납하는 밤</span><span class="book-summary">오래 빌려 온 별 하나를 하늘에 돌려주러 가는 곰.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sentences" class="sentences section" aria-labelledby="sentence-title">
+      <div class="wrap sentence-inner">
+        <span class="sentence-star" aria-hidden="true">✦</span>
+        <h2 id="sentence-title" class="eyebrow">한 문장 보관함</h2>
+        <div class="quote-live" aria-live="polite" aria-atomic="true">
+          <blockquote id="quote">“오늘 돌아갈 곳의 열쇠는 이미 다른 주머니에 있었다.”</blockquote>
+          <p id="quote-source">〈주머니 속의 열쇠〉에서</p>
+        </div>
+        <button id="new-quote" class="button outline" type="button">다른 문장 꺼내기 <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+
+    <section id="make" class="make section" aria-labelledby="make-title">
+      <div class="wrap make-grid">
+        <div class="make-intro">
+          <img src="cover.jpg" alt="우동 그릇 둘레에 모인 곰과 여우와 오리. 면발로 그린 우동한사발 로고." width="640" height="640" loading="lazy">
+          <div><p class="eyebrow"><span aria-hidden="true">✦</span> 오늘의 동화 공방</p><p>주인공이 달라지면<br>어떤 이야기가 될까요?</p></div>
+        </div>
+        <form id="tale-form" class="tale-form">
+          <p class="eyebrow ink"><span aria-hidden="true">✧</span> 동화 만들기</p>
+          <h2 id="make-title">같은 장면,<br>나만의 다음 장.</h2>
+          <p class="form-intro">동화 한 편과 다른 인물을 골라요. 내 기억과 그 인물의 다음 선택을 더하면 새 이야기가 열려요.</p>
+          <div class="form-pair">
+            <div><label for="origin">어느 동화를 다시 쓸까요?</label>
+              <select id="origin" name="origin" required>
+                <option value="" disabled selected>동화 고르기</option>
+                <option value="key">주머니 속의 열쇠</option>
+                <option value="rain">우산 속에 내리는 비</option>
+                <option value="star">별을 반납하는 밤</option>
+              </select></div>
+            <div><label for="viewpoint">누구의 눈으로 볼까요?</label>
+              <select id="viewpoint" name="viewpoint" required disabled>
+                <option value="" disabled selected>동화를 먼저 골라 주세요</option>
+              </select></div>
+          </div>
+          <label for="memory">그 장면에서 떠오른 내 경험</label>
+          <p class="field-hint" id="memory-hint">동화를 고르면 장면에 맞는 질문이 나와요.</p>
+          <textarea id="memory" name="memory" rows="3" maxlength="300" required aria-describedby="memory-hint" placeholder="그때 있었던 일을 한두 문장으로 적어 보세요."></textarea>
+          <label for="choice">그 인물의 다음 선택 <span>(선택)</span></label>
+          <textarea id="choice" name="choice" rows="2" maxlength="300" placeholder="그 인물이 새로 건넬 말이나 행동을 적어 보세요."></textarea>
+          <button class="button primary" type="submit">나만의 동화 펼치기 <span aria-hidden="true">↗</span></button>
+          <p class="privacy">입력한 내용은 이 페이지 안에서만 사용돼요.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="footer-brand" href="#top">우동한사발</a><p>어른의 하루 끝에 포근한 이야기를 짓습니다.</p></div>
+      <nav aria-label="하단 메뉴"><a href="#about">우리 이야기</a><a href="#books">동화 책장</a><a href="#make">동화 짓기</a></nav>
+      <span class="copyright">© 2026 A Bowl of Udon</span>
+    </div>
+  </footer>
+
+  <dialog id="reader" class="reader" aria-labelledby="reader-title">
+    <div class="reader-top"><span class="eyebrow ink" id="reader-label">우동한사발 동화</span><form method="dialog"><button type="submit" class="close" aria-label="동화 닫기">×</button></form></div>
+    <img id="reader-art" class="reader-art" alt="" width="724" height="724">
+    <div class="reader-body">
+      <h2 id="reader-title" tabindex="-1"></h2>
+      <div id="reader-text"></div>
+      <a id="rewrite-tale" href="#make" class="button primary" hidden>이 동화 다시 쓰기 <span aria-hidden="true">↗</span></a>
+      <button id="save-tale" type="button" class="button primary" hidden>동화 저장하기 <span aria-hidden="true">↓</span></button>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">동화를 펼치려면 브라우저에서 자바스크립트를 활성화해 주세요.</p></noscript>
+</body>
+</html>
