@@ -1,12 +1,12 @@
 const scenes = [
   {
-    art: 'hero.jpg', caption: '밤에만 문을 여는 우동집',
+    caption: '밤에만 문을 여는 우동집',
     title: ['하루의 끝에,', '동화 한 사발'],
     description: ['어른이 되어 다시 읽는 동화.', '다른 인물의 눈으로 보고, 내 경험으로 다시 써요.'],
     link: '동화 펼쳐보기', target: '#books'
   },
   {
-    art: 'alley.jpg', caption: '비가 와도 불이 켜진 골목',
+    caption: '비가 와도 불이 켜진 골목',
     title: ['오늘의 한 장면,', '내가 쓰는 다음 장'],
     description: ['비를 바라보는 오리와 우산을 내미는 이웃.', '다른 자리에서 보면 새로운 이야기가 열려요.'],
     link: '나만의 동화 짓기', target: '#make'
@@ -18,19 +18,105 @@ function setLines(element, lines) {
 }
 
 const sceneButtons = [...document.querySelectorAll('[data-scene]')];
+const sceneImages = [...document.querySelectorAll('.hero-art')];
+const hero = document.querySelector('.hero');
+const scenePlay = document.getElementById('scene-play');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let currentScene = 0;
+let autoplay = !reducedMotion.matches;
+let heroVisible = true;
+let pointerOverHero = false;
+let sceneTimer;
+let captionMotion;
+
+function showScene(index) {
+  if (index === currentScene) return;
+  currentScene = index;
+  const scene = scenes[index];
+  sceneImages.forEach((image, position) => image.classList.toggle('is-current', index === position));
+  sceneButtons.forEach((control, position) => control.setAttribute('aria-pressed', String(index === position)));
+  document.getElementById('hero-caption').textContent = scene.caption;
+  setLines(document.getElementById('hero-title'), scene.title);
+  setLines(document.getElementById('hero-description'), scene.description);
+  const link = document.getElementById('hero-primary');
+  link.href = scene.target;
+  link.firstChild.textContent = `${scene.link} `;
+  captionMotion?.cancel();
+  if (!reducedMotion.matches) {
+    captionMotion = document.querySelector('.hero-copy').animate([
+      { opacity: .45, transform: 'translateY(12px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 640, easing: 'ease-out' });
+  }
+}
+
+function syncSceneTimer() {
+  window.clearInterval(sceneTimer);
+  if (autoplay && heroVisible && !pointerOverHero && !hero.matches(':focus-within') && !document.hidden) {
+    sceneTimer = window.setInterval(() => showScene((currentScene + 1) % scenes.length), 7600);
+  }
+}
+
+function setAutoplay(playing) {
+  autoplay = playing;
+  scenePlay.setAttribute('aria-label', playing ? '배너 자동 재생 멈추기' : '배너 자동 재생 시작하기');
+  scenePlay.firstElementChild.textContent = playing ? 'Ⅱ' : '▷';
+  syncSceneTimer();
+}
+
 sceneButtons.forEach((button, index) => {
   button.addEventListener('click', () => {
-    const scene = scenes[index];
-    document.getElementById('hero-art').src = scene.art;
-    document.getElementById('hero-caption').textContent = scene.caption;
-    setLines(document.getElementById('hero-title'), scene.title);
-    setLines(document.getElementById('hero-description'), scene.description);
-    const link = document.getElementById('hero-primary');
-    link.href = scene.target;
-    link.firstChild.textContent = `${scene.link} `;
-    sceneButtons.forEach((control) => control.setAttribute('aria-pressed', String(control === button)));
+    showScene(index);
+    syncSceneTimer();
   });
 });
+scenePlay.hidden = false;
+scenePlay.addEventListener('click', () => setAutoplay(!autoplay));
+hero.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'mouse') {
+    pointerOverHero = true;
+    syncSceneTimer();
+  }
+});
+hero.addEventListener('pointerleave', () => {
+  pointerOverHero = false;
+  syncSceneTimer();
+});
+hero.addEventListener('focusin', syncSceneTimer);
+hero.addEventListener('focusout', () => window.requestAnimationFrame(syncSceneTimer));
+document.addEventListener('visibilitychange', syncSceneTimer);
+reducedMotion.addEventListener('change', (event) => setAutoplay(!event.matches));
+setAutoplay(autoplay);
+
+const masthead = document.querySelector('.masthead');
+function updateMasthead() {
+  masthead.classList.toggle('is-scrolled', window.scrollY > 16);
+}
+window.addEventListener('scroll', updateMasthead, { passive: true });
+updateMasthead();
+
+if ('IntersectionObserver' in window) {
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    syncSceneTimer();
+  });
+  heroObserver.observe(hero);
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) {
+        target.classList.add('is-revealed');
+        revealObserver.unobserve(target);
+      }
+    });
+  }, { threshold: .06 });
+  document.querySelectorAll('[data-reveal]').forEach((section) => {
+    if (!reducedMotion.matches && section.getBoundingClientRect().top > window.innerHeight) {
+      section.classList.add('has-reveal');
+      revealObserver.observe(section);
+    }
+  });
+}
 
 const menu = document.querySelector('.menu-toggle');
 const nav = document.getElementById('site-nav');
@@ -44,7 +130,7 @@ menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') 
 nav.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
-document.querySelector('.masthead').addEventListener('keydown', (event) => {
+masthead.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     setMenu(false);
     menu.focus();
@@ -53,11 +139,19 @@ document.querySelector('.masthead').addEventListener('keydown', (event) => {
 
 const bookshelf = Object.values(stories);
 let quoteIndex = 0;
+let quoteMotion;
 document.getElementById('new-quote').addEventListener('click', () => {
   quoteIndex = (quoteIndex + 1) % bookshelf.length;
   const story = bookshelf[quoteIndex];
   document.getElementById('quote').textContent = `“${story.quote}”`;
   document.getElementById('quote-source').textContent = `〈${story.title}〉에서`;
+  quoteMotion?.cancel();
+  if (!reducedMotion.matches) {
+    quoteMotion = document.querySelector('.quote-live').animate([
+      { opacity: .2, transform: 'translateY(9px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 480, easing: 'ease-out' });
+  }
 });
 
 const reader = document.getElementById('reader');
@@ -65,18 +159,112 @@ const readerTitle = document.getElementById('reader-title');
 const readerText = document.getElementById('reader-text');
 const download = document.getElementById('save-tale');
 const rewriteLink = document.getElementById('rewrite-tale');
+const readerCover = document.getElementById('reader-cover');
+const leftCopy = document.getElementById('left-copy');
+const rightCopy = document.getElementById('right-copy');
+const leftFolio = document.getElementById('left-folio');
+const rightFolio = document.getElementById('right-folio');
+const readerEnd = document.getElementById('reader-end');
+const readerProgress = document.getElementById('reader-progress');
+const previousPage = document.getElementById('previous-page');
+const nextPage = document.getElementById('next-page');
+const turningLeaf = document.getElementById('turning-leaf');
+const narrowReader = window.matchMedia('(max-width: 640px)');
 let activeStoryId;
+let activeParagraphs = [];
+let currentSpread = 0;
+let turnMotion;
+let gestureStart;
+let backdropPress = false;
+
+function spreadCount() {
+  return Math.ceil((activeParagraphs.length + 1) / 2);
+}
+
+function renderSpread() {
+  const rightIndex = currentSpread * 2;
+  const leftIndex = rightIndex - 1;
+  const opening = currentSpread === 0;
+  readerCover.hidden = !opening;
+  leftCopy.hidden = opening;
+  leftCopy.textContent = activeParagraphs[leftIndex] ?? '';
+  leftFolio.textContent = opening ? '' : String(leftIndex + 1);
+  rightCopy.hidden = rightIndex >= activeParagraphs.length;
+  rightCopy.textContent = activeParagraphs[rightIndex] ?? '';
+  rightFolio.textContent = rightCopy.hidden ? '' : String(rightIndex + 1);
+  readerEnd.hidden = !rightCopy.hidden;
+  readerProgress.textContent = `${currentSpread + 1} / ${spreadCount()} 펼침`;
+  previousPage.setAttribute('aria-disabled', String(opening));
+  nextPage.setAttribute('aria-disabled', String(currentSpread + 1 === spreadCount()));
+}
+
+function turnPage(direction) {
+  const next = currentSpread + direction;
+  if (next < 0 || next >= spreadCount()) return;
+
+  turnMotion?.cancel();
+  turningLeaf.hidden = true;
+  if (!reducedMotion.matches) {
+    turningLeaf.textContent = direction > 0 ? rightCopy.textContent : leftCopy.textContent;
+    turningLeaf.classList.toggle('from-left', direction < 0);
+    turningLeaf.hidden = false;
+    const pageAngle = direction * (narrowReader.matches ? -14 : -122);
+    const animation = turningLeaf.animate([
+      { opacity: 1, transform: 'rotateY(0deg)' },
+      { opacity: .9, offset: .48 },
+      { opacity: 0, transform: `rotateY(${pageAngle}deg)` }
+    ], { duration: 680, easing: 'cubic-bezier(.22, .75, .25, 1)' });
+    turnMotion = animation;
+    animation.onfinish = () => { turningLeaf.hidden = true; };
+  }
+  currentSpread = next;
+  renderSpread();
+}
+
+previousPage.addEventListener('click', () => turnPage(-1));
+nextPage.addEventListener('click', () => turnPage(1));
+reader.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    turnPage(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+
+readerText.addEventListener('pointerdown', (event) => {
+  if (event.isPrimary && event.button === 0) {
+    gestureStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  }
+});
+readerText.addEventListener('pointerup', (event) => {
+  if (gestureStart?.id !== event.pointerId) return;
+  const distanceX = event.clientX - gestureStart.x;
+  const distanceY = event.clientY - gestureStart.y;
+  if (Math.abs(distanceX) > 46 && Math.abs(distanceX) > Math.abs(distanceY) * 1.45) {
+    turnPage(distanceX < 0 ? 1 : -1);
+  }
+  gestureStart = undefined;
+});
+readerText.addEventListener('pointercancel', () => { gestureStart = undefined; });
+reader.addEventListener('pointerdown', (event) => { backdropPress = event.target === reader; });
+reader.addEventListener('click', (event) => {
+  if (backdropPress && event.target === reader) reader.close();
+  backdropPress = false;
+});
+reader.addEventListener('close', () => {
+  turnMotion?.cancel();
+  turningLeaf.hidden = true;
+  gestureStart = undefined;
+});
 
 function openReader({ title, art, label, paragraphs, sourceId }) {
   activeStoryId = sourceId;
+  activeParagraphs = paragraphs;
+  currentSpread = 0;
   readerTitle.textContent = title;
+  document.getElementById('cover-title').textContent = title;
   document.getElementById('reader-art').src = art;
   document.getElementById('reader-label').textContent = label;
-  readerText.replaceChildren(...paragraphs.map((text) => {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    return paragraph;
-  }));
+  renderSpread();
   rewriteLink.hidden = !sourceId;
   download.hidden = Boolean(sourceId);
   reader.showModal();
@@ -153,8 +341,7 @@ form.addEventListener('submit', (event) => {
 
 download.addEventListener('click', () => {
   const label = document.getElementById('reader-label').textContent;
-  const paragraphs = [...readerText.children].map((paragraph) => paragraph.textContent);
-  const contents = [readerTitle.textContent, label, ...paragraphs, '우동한사발 · 나만의 다음 장'].join('\n\n');
+  const contents = [readerTitle.textContent, label, ...activeParagraphs, '우동한사발 · 나만의 다음 장'].join('\n\n');
   const file = new Blob(['\ufeff', contents], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');

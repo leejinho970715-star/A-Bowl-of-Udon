@@ -9,14 +9,15 @@
   <meta property="og:title" content="우동한사발 — 하루 끝에 만나는 어른동화">
   <meta property="og:description" content="세 편의 창작 동화를 읽고, 다른 인물의 시선과 내 경험으로 다시 써 보세요.">
   <meta property="og:image" content="https://leejinho970715-star.github.io/A-Bowl-of-Udon/cover.jpg">
+  <meta name="color-scheme" content="light">
   <title>우동한사발 — 하루 끝에 만나는 어른동화</title>
   <link rel="icon" href="cover.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="stories.js" defer></script>
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="stories.js?v=2" defer></script>
+  <script src="site.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -38,7 +39,11 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img id="hero-art" class="hero-art" src="hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="hero-background" aria-hidden="true">
+        <img class="hero-art is-current" src="hero.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+        <img class="hero-art" src="alley.jpg" width="1536" height="1024" alt="" fetchpriority="low">
+      </div>
+      <div class="sparks hero-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow"><span aria-hidden="true">✦</span> 어른을 위한 동화 소모임</p>
@@ -50,6 +55,7 @@
           <div class="scene-controls" aria-label="배너 장면 선택">
             <button type="button" data-scene="0" aria-label="첫 번째 장면, 우동집 안" aria-pressed="true"><span></span></button>
             <button type="button" data-scene="1" aria-label="두 번째 장면, 비 내리는 골목" aria-pressed="false"><span></span></button>
+            <button type="button" id="scene-play" class="scene-play" aria-label="배너 자동 재생 멈추기" hidden><span aria-hidden="true">Ⅱ</span></button>
           </div>
           <a class="down" href="#about" aria-label="우리 이야기로 이동">↓</a>
           <span class="hero-caption" aria-hidden="true" id="hero-caption">밤에만 문을 여는 우동집</span>
@@ -59,12 +65,12 @@
 
     <section id="about" class="about section">
       <div class="wrap about-inner">
-        <div class="about-copy">
+        <div class="about-copy" data-reveal>
           <p class="eyebrow ink"><span aria-hidden="true">✦</span> 우리 이야기</p>
           <h2>같은 장면에서<br>다른 이야기가 시작돼요.</h2>
           <p>우동한사발은 동화를 함께 읽고 다시 쓰는 어른들의 소모임입니다. 같은 장면도 누가 바라보느냐에 따라 달라져요. 그 장면에 각자의 기억을 더하고, 새롭게 쓴 이야기를 함께 나눕니다.</p>
         </div>
-        <div class="about-notes">
+        <div class="about-notes" data-reveal>
           <div><span aria-hidden="true">✧</span><div><h3>다른 자리에 서서 읽어요</h3><p>여우가 떠난 뒤, 우동집 주인은 어떤 생각을 했을까요? 곁에 있던 인물의 시선으로 사건을 다시 바라봅니다.</p></div></div>
           <div><span aria-hidden="true">☾</span><div><h3>내 경험을 다음 장에 더해요</h3><p>동화 속 한 장면에서 떠오른 내 기억을 적어 봅니다. 그 기억을 지닌 인물이 어떤 선택을 할지 상상해 봐요.</p></div></div>
         </div>
@@ -73,25 +79,25 @@
 
     <section id="books" class="books section" aria-labelledby="books-title">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <p class="eyebrow ink"><span aria-hidden="true">✦</span> 동화 책장</p>
           <h2 id="books-title">오늘 밤의 이야기</h2>
           <p>마음이 가는 표지를 골라 한 편을 읽어 보세요.</p>
         </div>
         <div class="book-grid">
-          <article class="book">
+          <article class="book" data-reveal>
             <button type="button" class="book-trigger" data-story="key" aria-label="주머니 속의 열쇠 읽기">
               <span class="book-cover"><img src="key.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">01</span></span>
               <span class="book-info"><span class="book-topic">놓아주기 · 3분</span><span class="book-title">주머니 속의 열쇠</span><span class="book-summary">사라진 집의 열쇠를 아직 간직한 여우가 돌아오는 길.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
-          <article class="book">
+          <article class="book" data-reveal>
             <button type="button" class="book-trigger" data-story="rain" aria-label="우산 속에 내리는 비 읽기">
               <span class="book-cover"><img src="rain.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">02</span></span>
               <span class="book-info"><span class="book-topic">솔직해지기 · 3분</span><span class="book-title">우산 속에 내리는 비</span><span class="book-summary">웃는 얼굴 뒤에 구름을 데리고 다니는 오리의 퇴근길.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
             </button>
           </article>
-          <article class="book">
+          <article class="book" data-reveal>
             <button type="button" class="book-trigger" data-story="star" aria-label="별을 반납하는 밤 읽기">
               <span class="book-cover"><img src="star.jpg" width="724" height="724" alt="" loading="lazy"><span class="book-number">03</span></span>
               <span class="book-info"><span class="book-topic">다시 시작하기 · 3분</span><span class="book-title">별을 반납하는 밤</span><span class="book-summary">오래 빌려 온 별 하나를 하늘에 돌려주러 가는 곰.</span><span class="book-link">동화 읽기 <span aria-hidden="true">↗</span></span></span>
@@ -102,7 +108,8 @@
     </section>
 
     <section id="sentences" class="sentences section" aria-labelledby="sentence-title">
-      <div class="wrap sentence-inner">
+      <div class="sparks sentence-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap sentence-inner" data-reveal>
         <span class="sentence-star" aria-hidden="true">✦</span>
         <h2 id="sentence-title" class="eyebrow">한 문장 보관함</h2>
         <div class="quote-live" aria-live="polite" aria-atomic="true">
@@ -114,7 +121,7 @@
     </section>
 
     <section id="make" class="make section" aria-labelledby="make-title">
-      <div class="wrap make-grid">
+      <div class="wrap make-grid" data-reveal>
         <div class="make-intro">
           <img src="cover.jpg" alt="우동 그릇 둘레에 모인 곰과 여우와 오리. 면발로 그린 우동한사발 로고." width="640" height="640" loading="lazy">
           <div><p class="eyebrow"><span aria-hidden="true">✦</span> 오늘의 동화 공방</p><p>주인공이 달라지면<br>어떤 이야기가 될까요?</p></div>
@@ -157,13 +164,37 @@
   </footer>
 
   <dialog id="reader" class="reader" aria-labelledby="reader-title">
-    <div class="reader-top"><span class="eyebrow ink" id="reader-label">우동한사발 동화</span><form method="dialog"><button type="submit" class="close" aria-label="동화 닫기">×</button></form></div>
-    <img id="reader-art" class="reader-art" alt="" width="724" height="724">
-    <div class="reader-body">
-      <h2 id="reader-title" tabindex="-1"></h2>
-      <div id="reader-text"></div>
-      <a id="rewrite-tale" href="#make" class="button primary" hidden>이 동화 다시 쓰기 <span aria-hidden="true">↗</span></a>
-      <button id="save-tale" type="button" class="button primary" hidden>동화 저장하기 <span aria-hidden="true">↓</span></button>
+    <div class="reader-shell">
+      <header class="reader-top">
+        <div><p class="eyebrow" id="reader-label">우동한사발 동화</p><h2 id="reader-title"></h2></div>
+        <form method="dialog"><button type="submit" class="close" aria-label="동화 닫기">×</button></form>
+      </header>
+      <div id="reader-text" class="reader-spread" aria-label="펼쳐진 동화책">
+        <div class="reader-page reader-left">
+          <div class="reader-cover" id="reader-cover">
+            <img id="reader-art" class="reader-art" src="key.jpg" alt="" width="724" height="724" loading="lazy">
+            <span id="cover-title" aria-hidden="true"></span>
+          </div>
+          <p class="page-copy" id="left-copy" hidden></p>
+          <span class="folio" id="left-folio" aria-hidden="true"></span>
+        </div>
+        <div class="reader-page reader-right">
+          <p class="page-copy" id="right-copy"></p>
+          <span id="reader-end" class="reader-end" hidden><span aria-hidden="true">✦</span> 끝</span>
+          <span class="folio" id="right-folio" aria-hidden="true"></span>
+        </div>
+        <div id="turning-leaf" class="turning-leaf" aria-hidden="true" hidden></div>
+      </div>
+      <div class="reader-controls">
+        <button id="previous-page" type="button" aria-label="이전 페이지">←</button>
+        <p id="reader-progress" aria-live="polite" aria-atomic="true"></p>
+        <button id="next-page" type="button" aria-label="다음 페이지">→</button>
+      </div>
+      <p class="reader-hint">화살표 또는 옆으로 밀어서 페이지를 넘겨 보세요.</p>
+      <div class="reader-actions">
+        <a id="rewrite-tale" href="#make" class="button primary" hidden>이 동화 다시 쓰기 <span aria-hidden="true">↗</span></a>
+        <button id="save-tale" type="button" class="button primary" hidden>동화 저장하기 <span aria-hidden="true">↓</span></button>
+      </div>
     </div>
   </dialog>
   <noscript><p class="noscript">동화를 펼치려면 브라우저에서 자바스크립트를 활성화해 주세요.</p></noscript>
