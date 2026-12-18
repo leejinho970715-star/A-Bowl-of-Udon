@@ -57,7 +57,7 @@ export function createStorybookPdf(jsPDF, fontData, illustration, book) {
   let fallbackCanvas;
 
   function clean(value) {
-    return value.normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g, ' ').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '');
+    return value.normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g, ' ').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\n{3,}/g, '\n\n');
   }
 
   function inFont(text) {
@@ -99,7 +99,8 @@ export function createStorybookPdf(jsPDF, fontData, illustration, book) {
     fallback.fillStyle = `rgb(${color.join(',')})`;
     fallback.textBaseline = 'alphabetic';
     fallback.fillText(text, extraLeft, ascent);
-    const left = x - extraLeft / 3 - (align === 'center' ? metrics.width / 6 : 0);
+    const alignedWidth = align === 'right' ? metrics.width / 3 : align === 'center' ? metrics.width / 6 : 0;
+    const left = x - extraLeft / 3 - alignedWidth;
     doc.addImage(fallbackCanvas.toDataURL('image/png'), 'PNG', left, y - ascent / 3,
       fallbackCanvas.width / 3, fallbackCanvas.height / 3);
   }
@@ -147,37 +148,55 @@ export function createStorybookPdf(jsPDF, fontData, illustration, book) {
   const byline = wrap(book.label, 11, width - 78);
   byline.forEach((line, index) => draw(line, width / 2, 536 + 15 * index, 11, cream, 'center'));
 
-  function addPaper() {
+  function addPaper(chapterNumber, continued = false) {
     doc.addPage();
     doc.setFillColor(...cream).rect(0, 0, width, height, 'F');
     doc.setDrawColor(226, 203, 176).setLineWidth(.65).roundedRect(17, 17, width - 34, height - 34, 11, 11);
     draw(book.title, margin, 45, 10, softInk);
+    if (continued) draw(`${chapterNumber}장 계속`, width - margin, 45, 10, softInk, 'right');
     doc.line(margin, 56, width - margin, 56);
     draw(String(doc.getNumberOfPages() - 1), width / 2, height - 30, 10, softInk, 'center');
     return 86;
   }
 
-  let cursor = addPaper();
-  const insideSize = 154;
-  const artX = (width - insideSize) / 2;
-  doc.setFillColor(251, 231, 202).roundedRect(artX - 5, cursor - 5, insideSize + 10, insideSize + 10, 7, 7, 'F');
-  doc.addImage(illustration, 'JPEG', artX, cursor, insideSize, insideSize, 'story-art');
-  cursor += insideSize + 33;
-
-  book.paragraphs.forEach((paragraph, index) => {
-    const personal = index === 2;
-    const inset = personal ? 12 : 0;
-    const lines = wrap(paragraph, 13, width - 2 * margin - inset);
-    if (cursor + (Math.min(2, lines.length) - 1) * 22 > bottom) cursor = addPaper();
-    for (const line of lines) {
-      if (cursor > bottom) cursor = addPaper();
-      if (personal && line) {
-        doc.setDrawColor(...theme.accent).setLineWidth(1.35).line(margin, cursor - 13, margin, cursor + 7);
-      }
-      draw(line, margin + inset, cursor, 13, personal ? softInk : ink);
-      cursor += line ? 22 : 13;
+  book.chapters.forEach((chapter, index) => {
+    const number = index + 1;
+    let cursor = addPaper(number);
+    draw(`${number}장`, width / 2, cursor, 11, softInk, 'center');
+    cursor += 31;
+    for (const line of wrap(chapter.title, 23, width - 2 * margin)) {
+      draw(line, width / 2, cursor, 23, ink, 'center');
+      cursor += 27;
     }
-    cursor += 13;
+    doc.setDrawColor(...theme.accent).setLineWidth(.7).line(width / 2 - 17, cursor - 13, width / 2 + 17, cursor - 13);
+    cursor += 14;
+
+    if (index === 0) {
+      const insideSize = 130;
+      const artX = (width - insideSize) / 2;
+      doc.setFillColor(251, 231, 202).roundedRect(artX - 5, cursor - 5, insideSize + 10, insideSize + 10, 7, 7, 'F');
+      doc.addImage(illustration, 'JPEG', artX, cursor, insideSize, insideSize, 'story-art');
+      cursor += insideSize + 32;
+    }
+
+    for (const { text, personal } of chapter.paragraphs) {
+      const inset = personal ? 12 : 0;
+      const lines = wrap(text, 13, width - 2 * margin - inset);
+      for (const [lineIndex, line] of lines.entries()) {
+        const needsTwoLines = lineIndex === 0 && lines.length > 1;
+        if (cursor + (needsTwoLines ? 22 : 0) > bottom) cursor = addPaper(number, true);
+        if (personal && line) {
+          doc.setDrawColor(...theme.accent).setLineWidth(1.35).line(margin, cursor - 13, margin, cursor + 7);
+        }
+        draw(line, margin + inset, cursor, 13, personal ? softInk : ink);
+        cursor += line ? 22 : 13;
+      }
+      cursor += 13;
+    }
+
+    if (index === book.chapters.length - 1 && cursor <= bottom) {
+      draw('끝', width / 2, cursor, 11, softInk, 'center');
+    }
   });
 
   return doc.output('blob');

@@ -201,7 +201,7 @@ const turningLeaf = document.getElementById('turning-leaf');
 const narrowReader = window.matchMedia('(max-width: 680px), (max-width: 940px) and (max-height: 500px)');
 let activeStoryId;
 let activeEdition;
-let activeParagraphs = [];
+let activePages = [];
 let currentLeaf = 0;
 let turnMotion;
 let gestureStart;
@@ -209,6 +209,24 @@ let backdropPress = false;
 
 function pagesPerView() {
   return narrowReader.matches ? 1 : 2;
+}
+
+function renderPassage(element, index) {
+  const page = activePages[index];
+  if (!activeEdition || !page) {
+    element.textContent = page ?? '';
+    return;
+  }
+
+  const heading = document.createElement('h3');
+  heading.className = 'chapter-title';
+  heading.textContent = `${index + 1}장 ${page.title}`;
+  element.replaceChildren(heading, ...page.paragraphs.map(({ text, personal }) => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    paragraph.classList.toggle('personal-passage', Boolean(personal));
+    return paragraph;
+  }));
 }
 
 function renderPages() {
@@ -222,16 +240,14 @@ function renderPages() {
   rightPage.hidden = single && opening;
   readerCover.hidden = !opening;
   leftCopy.hidden = single || opening;
-  leftCopy.textContent = activeParagraphs[leftIndex] ?? '';
-  leftCopy.classList.toggle('personal-passage', Boolean(activeEdition && leftIndex === 2));
+  renderPassage(leftCopy, leftIndex);
   leftFolio.textContent = opening ? '' : String(leftIndex + 1);
-  rightCopy.hidden = rightIndex < 0 || rightIndex >= activeParagraphs.length;
-  rightCopy.textContent = activeParagraphs[rightIndex] ?? '';
-  rightCopy.classList.toggle('personal-passage', Boolean(activeEdition && rightIndex === 2));
+  rightCopy.hidden = rightIndex < 0 || rightIndex >= activePages.length;
+  renderPassage(rightCopy, rightIndex);
   readerIllustration.hidden = !activeEdition || rightIndex !== 0;
   rightFolio.textContent = rightCopy.hidden ? '' : String(rightIndex + 1);
   readerEnd.hidden = !rightCopy.hidden;
-  const total = Math.ceil((activeParagraphs.length + 1) / step);
+  const total = Math.ceil((activePages.length + 1) / step);
   const position = Math.floor(currentLeaf / step) + 1;
   readerProgress.textContent = `${position} / ${total} ${single ? '쪽' : '펼침'}`;
   previousPage.setAttribute('aria-disabled', String(opening));
@@ -242,12 +258,13 @@ function renderPages() {
 function turnPage(direction) {
   const step = pagesPerView();
   const next = Math.floor(currentLeaf / step) * step + direction * step;
-  if (next < 0 || next > activeParagraphs.length) return;
+  if (next < 0 || next > activePages.length) return;
 
   turnMotion?.cancel();
   turningLeaf.hidden = true;
   if (!reducedMotion.matches) {
-    turningLeaf.textContent = narrowReader.matches || direction > 0 ? rightCopy.textContent : leftCopy.textContent;
+    const previousCopy = narrowReader.matches || direction > 0 ? rightCopy : leftCopy;
+    turningLeaf.replaceChildren(...Array.from(previousCopy.childNodes, (node) => node.cloneNode(true)));
     turningLeaf.classList.toggle('from-left', direction < 0);
     turningLeaf.hidden = false;
     const pageAngle = direction * (narrowReader.matches ? -14 : -122);
@@ -307,8 +324,8 @@ reader.addEventListener('close', () => {
 
 function openReader({ title, art, label, paragraphs, sourceId, edition }) {
   activeStoryId = sourceId;
-  activeEdition = edition ? { title, art, label, paragraphs, ...edition } : null;
-  activeParagraphs = paragraphs;
+  activeEdition = edition ? { title, art, label, ...edition } : null;
+  activePages = edition?.chapters ?? paragraphs;
   currentLeaf = 0;
   reader.classList.toggle('personal-reader', Boolean(activeEdition));
   readerTitle.textContent = title;
@@ -419,13 +436,7 @@ form.addEventListener('submit', (event) => {
     title: character.title,
     art: story.art,
     label: `〈${story.title}〉 · ${character.name}의 시선`,
-    edition: { original: story.title, character: character.name },
-    paragraphs: [
-      character.opening,
-      character.bridge,
-      `“${remembered}”`,
-      nextChoice || character.defaultEnding
-    ]
+    edition: { character: character.name, chapters: composeStoryChapters(character, remembered, nextChoice) }
   });
 });
 
@@ -437,7 +448,7 @@ download.addEventListener('click', async () => {
   exportStatus.hidden = false;
   exportStatus.textContent = '표지와 삽화를 담고 있어요.';
   try {
-    const { downloadStorybook } = await import('./storybook-pdf.js?v=1');
+    const { downloadStorybook } = await import('./storybook-pdf.js?v=2');
     await downloadStorybook(edition);
     if (activeEdition === edition) exportStatus.textContent = 'PDF 다운로드를 시작했어요.';
   } catch (error) {
