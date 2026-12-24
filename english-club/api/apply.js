@@ -1,6 +1,10 @@
 import { neon } from '@neondatabase/serverless';
 
-const publicOrigins = new Set(['https://small-talk-club.vercel.app', 'https://a-bowl-of-udon.vercel.app']);
+const publicOrigins = new Set([
+  'https://justtalk-club.vercel.app',
+  'https://small-talk-club.vercel.app',
+  'https://a-bowl-of-udon.vercel.app'
+]);
 const levels = new Set(['beginner', 'intermediate', 'advanced', 'unsure']);
 const applicationId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const maxRequestBytes = 8192;

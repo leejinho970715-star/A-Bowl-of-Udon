@@ -76,7 +76,7 @@ applicationForm.addEventListener('submit', async (event) => {
   applicationStatus.textContent = 'Sending your application…';
   try {
     const url = location.origin === 'https://a-bowl-of-udon.vercel.app'
-      ? 'https://small-talk-club.vercel.app/api/apply'
+      ? 'https://justtalk-club.vercel.app/api/apply'
       : applicationForm.action;
     const response = await fetch(url, {
       method: 'POST',

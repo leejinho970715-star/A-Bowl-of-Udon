@@ -50,7 +50,7 @@ if (window.gsap && window.ScrollTrigger) {
 
   media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const hero = document.querySelector('.hero');
-    const art = hero.querySelector('.hero-art img');
+    const art = hero.querySelector('.hero-clay');
     const moveX = gsap.quickTo(art, 'x', { duration: .65, ease: 'power3.out' });
     const moveY = gsap.quickTo(art, 'y', { duration: .65, ease: 'power3.out' });
     const follow = (event) => {
