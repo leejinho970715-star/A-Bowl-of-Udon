@@ -25,11 +25,11 @@
   <meta name="twitter:image:alt" content="Just Talk English conversation club with teal and blue clay speech bubbles and a coffee cup.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardStdVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="assets/gsap.min.js" defer></script>
   <script src="assets/ScrollTrigger.min.js" defer></script>
   <script src="site.js?v=3" defer></script>
-  <script src="motion.js?v=2" defer></script>
+  <script src="motion.js?v=3" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -85,7 +85,9 @@
           <div class="hero-frame">
             <img class="hero-photo" src="assets/meetup-coffeehouse.webp" alt="Three people chatting over coffee in a neighborhood café" width="1200" height="900" fetchpriority="high">
           </div>
-          <img class="hero-clay" src="assets/conversation-clay.webp" alt="" width="1320" height="880" decoding="async">
+          <div class="hero-clay" aria-hidden="true">
+            <img src="assets/conversation-clay.webp" alt="" width="1320" height="880" decoding="async">
+          </div>
           <figcaption>AI-generated meetup preview</figcaption>
         </figure>
       </div>
