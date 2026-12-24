@@ -56,9 +56,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&amp;family=Gowun+Batang&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script src="stories.js?v=4" defer></script>
   <script src="site.js?v=13" defer></script>
+  <script src="contact.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -73,6 +74,7 @@
         <a href="#about">우리 이야기</a>
         <a href="#books">동화 책장</a>
         <a href="#sentences">한 문장</a>
+        <a href="#contact">문의하기</a>
       </nav>
       <a class="button small nav-cta" href="#make" aria-label="나만의 동화 짓기"><span class="nav-cta-full">나만의 동화 짓기</span><span class="nav-cta-short" aria-hidden="true">동화 짓기</span><span aria-hidden="true">↗</span></a>
     </div>
@@ -216,12 +218,41 @@
         </form>
       </div>
     </section>
+
+    <section id="contact" class="contact section" aria-labelledby="contact-title">
+      <div class="wrap contact-grid" data-reveal>
+        <figure class="contact-picture">
+          <img src="contact-letter.webp" alt="등불이 켜진 창가에서 여우가 나무 우편함에 놓인 편지를 바라봐요." width="800" height="1200" loading="lazy" decoding="async">
+          <figcaption>
+            <p class="eyebrow"><span aria-hidden="true">✧</span> 우동한사발 편지함</p>
+            <h2 id="contact-title">편지를<br> 남겨 주세요.</h2>
+            <p>모임이나 사이트에 관해 궁금한 점을 보내 주세요. 남겨 주신 연락처로 답장을 드릴게요.</p>
+          </figcaption>
+        </figure>
+        <form class="contact-form" id="contact-form" action="/api/inquiries" method="post" aria-labelledby="contact-form-title" aria-describedby="contact-privacy">
+          <h3 id="contact-form-title">문의 편지 쓰기</h3>
+          <div class="contact-fields">
+            <label for="contact-name">이름<input id="contact-name" name="name" autocomplete="name" maxlength="80" required placeholder="이름을 적어 주세요"></label>
+            <label for="contact-from">연락처<input id="contact-from" name="contact" maxlength="160" required placeholder="이메일 또는 전화번호" aria-describedby="contact-hint"><small id="contact-hint">답장을 받을 수 있는 연락처를 적어 주세요.</small></label>
+            <div class="writing-field contact-message">
+              <label for="contact-message">문의 내용</label>
+              <textarea id="contact-message" name="message" rows="5" maxlength="2000" required placeholder="궁금한 점을 적어 주세요."></textarea>
+            </div>
+            <div class="contact-trap" aria-hidden="true"><label>비워 두세요 <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          </div>
+          <p id="contact-privacy">이름과 연락처, 문의 내용은 운영자가 문의를 확인하고 답장하는 데 사용해요.</p>
+          <button class="button primary contact-submit" type="submit" disabled>편지 보내기 <span aria-hidden="true">✦</span></button>
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+          <noscript><p>편지를 보내려면 자바스크립트를 켜 주세요.</p></noscript>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><a class="footer-brand" href="#top"><img src="brand-icon.png?v=3" alt="" width="30" height="30">우동한사발</a><p>어른의 하루 끝에 포근한 이야기를 짓습니다.</p></div>
-      <nav aria-label="하단 메뉴"><a href="#about">우리 이야기</a><a href="#books">동화 책장</a><a href="#make">동화 짓기</a></nav>
+      <nav aria-label="하단 메뉴"><a href="#about">우리 이야기</a><a href="#books">동화 책장</a><a href="#make">동화 짓기</a><a href="#contact">문의하기</a></nav>
       <div class="footer-credits">
         <span>© 2026 우동한사발 (A Bowl of Udon). All rights reserved.</span>
         <span>Designed &amp; Developed By Eungyu Lee</span>
