@@ -211,6 +211,11 @@ figure, h1, h2, h3, p { margin: 0; }
   .nav-inner { grid-template-columns: 1fr auto; gap: .55rem; }
   .nav-inner nav { display: none; }
   .nav-inner .brand { font-size: 1.13rem; }
+
+  .nav-inner--home { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); gap: .4rem; }
+  .nav-inner--home nav { display: flex; font-size: .88rem; }
+  .nav-inner--home nav a:not(.nav-meetup) { display: none; }
+  .nav-meetup { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep-teal); white-space: nowrap; }
 }
 
 @media (max-width: 500px) {
@@ -229,10 +234,16 @@ figure, h1, h2, h3, p { margin: 0; }
 
 @media (max-width: 380px) {
   .prompt-actions { grid-template-columns: 1fr; }
+  .nav-inner--home > .button { min-height: 44px; padding-inline: .62rem; }
+  .nav-inner--home > .button .icon { display: none; }
 }
 
 @media (max-width: 350px) {
   .shell { width: calc(100% - 32px); }
+  .nav-inner--home .brand { font-size: 1rem; }
+  .nav-inner--home .brand img { width: 32px; height: 32px; margin-right: .25rem; }
+  .nav-inner--home nav { font-size: .8rem; }
+  .nav-inner--home > .button { padding-inline: .53rem; font-size: .82rem; }
   .hero h1 { font-size: 2.6rem; }
   .hero-greeting { bottom: 6%; }
 }
