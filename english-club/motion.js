@@ -13,12 +13,15 @@ if (window.gsap && window.ScrollTrigger) {
       scrollTrigger: { start: 0, end: 'max', scrub: true }
     });
 
-    gsap.timeline({ defaults: { duration: .72, ease: 'power3.out', clearProps: 'transform,opacity' } })
+    const intro = gsap.timeline({ defaults: { duration: .72, ease: 'power3.out', clearProps: 'transform,opacity' } })
       .from('.hero-copy > *', { y: 22, opacity: .25, stagger: .085 })
       .from('.hero-art', { y: 26, opacity: .3, scale: .95 }, .12)
-      .from('.benefit', { y: 14, opacity: .35, stagger: .08 }, .4)
-      .from('.hero-clay', { y: 32, scale: .74, rotation: -8, opacity: .35, duration: .9, ease: 'back.out(1.5)' }, .32)
-      .to('.hero-clay', { y: -7, rotation: 1.5, duration: .65, ease: 'sine.inOut', repeat: 1, yoyo: true }, 1.23);
+      .from('.benefit', { y: 14, opacity: .35, stagger: .08 }, .4);
+    const clay = document.querySelector('.hero-clay');
+    if (clay) {
+      intro.from(clay, { y: 32, scale: .74, rotation: -8, opacity: .35, duration: .9, ease: 'back.out(1.5)' }, .32)
+        .to(clay, { y: -7, rotation: 1.5, duration: .65, ease: 'sine.inOut', repeat: 1, yoyo: true }, 1.23);
+    }
 
     document.querySelectorAll('.section-band').forEach((section) => {
       const items = section.querySelectorAll('.section-heading, .step, .meetup-heading > p, .meetup-photo, .practice-copy, .prompt-card, .apply-intro-copy, .application-form, .faq-list');
@@ -52,7 +55,7 @@ if (window.gsap && window.ScrollTrigger) {
 
   media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const hero = document.querySelector('.hero');
-    const art = hero.querySelector('.hero-clay img');
+    const art = hero.querySelector('.hero-clay img, .hero-art > img');
     const moveX = gsap.quickTo(art, 'x', { duration: .65, ease: 'power3.out' });
     const moveY = gsap.quickTo(art, 'y', { duration: .65, ease: 'power3.out' });
     const follow = (event) => {
