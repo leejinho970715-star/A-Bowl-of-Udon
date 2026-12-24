@@ -161,6 +161,8 @@ figure, h1, h2, h3, p { margin: 0; }
 .footer-inner p, .back-top { font-size: .9rem; color: var(--muted); }
 .back-top { display: inline-flex; align-items: center; gap: .4rem; }
 .back-top .icon { transform: rotate(-90deg); }
+.quick-top { position: fixed; z-index: 1; inset-inline-end: clamp(1rem, 3vw, 2.25rem); inset-block-end: max(1rem, calc(env(safe-area-inset-bottom, 0px) + .7rem)); display: inline-grid; align-content: center; justify-items: center; gap: .1rem; width: 52px; min-height: 52px; padding: .3rem; border-radius: 1rem; font-size: .7rem; letter-spacing: .08em; }
+.quick-top .icon { width: 1.12rem; height: 1.12rem; transform: rotate(-90deg); }
 
 @media (max-width: 1050px) {
   .shell { width: calc(100% - 64px); }

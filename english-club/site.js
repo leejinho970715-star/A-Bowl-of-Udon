@@ -23,6 +23,17 @@ if (menuToggle) {
   window.matchMedia('(max-width: 660px)').addEventListener('change', () => setMenuOpen(false));
 }
 
+const quickTop = document.querySelector('.quick-top');
+if (quickTop) {
+  const showQuickTop = () => quickTop.toggleAttribute('hidden', window.scrollY < 360);
+  window.addEventListener('scroll', showQuickTop, { passive: true });
+  showQuickTop();
+  quickTop.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    requestAnimationFrame(() => document.querySelector('.site-header .brand').focus({ preventScroll: true }));
+  });
+}
+
 const defaultFollowUpPrompts = [
   ['Favorite food', 'What meal always makes you feel at home?', 'A meal that feels like home is…'],
   ['Around town', 'Where would you take a friend who’s visiting your city for the first time?', 'I’d take them to… because…'],
