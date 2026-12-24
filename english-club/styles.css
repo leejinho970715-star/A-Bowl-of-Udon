@@ -152,7 +152,7 @@ figure, h1, h2, h3, p { margin: 0; }
 .faq-list details p { padding: 0 .3rem 1.3rem; color: var(--muted); }
 
 .site-footer { background: #f7fbfb; border-top: 1px solid #e9f2f3; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 93px; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 93px; }
 .footer-inner .brand { font-size: 1.12rem; }
 .footer-inner p, .back-top { font-size: .9rem; color: var(--muted); }
 .back-top { display: inline-flex; align-items: center; gap: .4rem; }
@@ -219,7 +219,7 @@ figure, h1, h2, h3, p { margin: 0; }
   .hero-art figcaption { font-size: .78rem; padding: .55rem .7rem; }
   .art-spark-top { right: 5%; font-size: 1.5rem; }
   .art-spark-bottom { left: 2%; font-size: 1.25rem; }
-  .footer-inner { flex-wrap: wrap; justify-content: flex-start; padding-block: 1.15rem; }
+  .footer-inner { justify-content: flex-start; padding-block: 1.15rem; }
   .footer-inner .brand { flex-basis: 100%; }
   .back-top { margin-left: auto; }
 }
