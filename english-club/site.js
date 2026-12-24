@@ -1,5 +1,4 @@
-const prompts = [
-  ['Weekend plans', 'What does a perfect Saturday look like for you?', 'My perfect Saturday would start with…'],
+const defaultFollowUpPrompts = [
   ['Favorite food', 'What meal always makes you feel at home?', 'A meal that feels like home is…'],
   ['Around town', 'Where would you take a friend who’s visiting your city for the first time?', 'I’d take them to… because…'],
   ['Little wins', 'What’s one small thing that went well this week?', 'One thing I was happy about was…'],
@@ -13,6 +12,11 @@ const topic = document.getElementById('prompt-topic');
 const question = document.getElementById('prompt-question');
 const starter = document.getElementById('prompt-starter');
 const status = document.getElementById('prompt-status');
+const customDeck = document.getElementById('prompt-deck');
+const prompts = [
+  [topic.textContent, question.textContent, starter.textContent],
+  ...(customDeck ? JSON.parse(customDeck.textContent) : defaultFollowUpPrompts)
+];
 let promptIndex = 0;
 
 nextButton.hidden = false;
