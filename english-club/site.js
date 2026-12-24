@@ -1,3 +1,28 @@
+const menuToggle = document.querySelector('.menu-toggle');
+if (menuToggle) {
+  const menu = document.getElementById(menuToggle.getAttribute('aria-controls'));
+  const navigation = menuToggle.parentElement;
+  const menuIsOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+  const setMenuOpen = (open) => menuToggle.setAttribute('aria-expanded', String(open));
+
+  navigation.classList.add('nav-inner--enhanced');
+  menuToggle.hidden = false;
+  menuToggle.addEventListener('click', () => setMenuOpen(!menuIsOpen()));
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a') && menuIsOpen()) setMenuOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (menuIsOpen() && !menu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuIsOpen()) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+  window.matchMedia('(max-width: 660px)').addEventListener('change', () => setMenuOpen(false));
+}
+
 const defaultFollowUpPrompts = [
   ['Favorite food', 'What meal always makes you feel at home?', 'A meal that feels like home is…'],
   ['Around town', 'Where would you take a friend who’s visiting your city for the first time?', 'I’d take them to… because…'],
