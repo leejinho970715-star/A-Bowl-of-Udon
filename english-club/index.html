@@ -10,8 +10,11 @@
   <meta property="og:description" content="A friendly English conversation club for real life.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/PretendardStdVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="site.js?v=2" defer></script>
+  <script src="motion.js" defer></script>
   <title>Small Talk Club | English Conversation Club</title>
 </head>
 <body id="top">
@@ -26,6 +29,7 @@
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m10.5-.5a7.5 7.5 0 0 0-13-4m-2 5a7.5 7.5 0 0 0 13 4"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></symbol>
   </svg>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="shell nav-inner">
@@ -35,19 +39,20 @@
         <a href="#gallery">The meetup</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="button button-small button-primary" href="#try">Try a prompt <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="button button-small button-primary" href="#apply">Apply to join <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="hero shell">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> The English conversation club</p>
         <h1 id="hero-title">A little talk<br>goes a <em>long way.</em></h1>
         <p class="hero-lede">Pull up a chair and practice real-life English in a small group. Bring a story, a question, or just a little curiosity.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#try">Try a conversation <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="button button-outline" href="#how">See how it works <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a class="button button-primary" href="#apply">Apply to join <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button button-outline" href="#try">Try a conversation <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
         </div>
       </div>
       <figure class="hero-art">
@@ -57,6 +62,7 @@
         <img src="assets/conversation-clay.webp" alt="Two clay speech bubbles and a coffee cup on a pale aqua stand" width="1200" height="800" fetchpriority="high">
         <figcaption aria-hidden="true"><span></span> Hey, how’s it going?</figcaption>
       </figure>
+      </div>
     </section>
 
     <section class="benefits shell" aria-label="The club at a glance">
@@ -67,7 +73,8 @@
       </div>
     </section>
 
-    <section id="how" class="how shell" aria-labelledby="how-title">
+    <section id="how" class="section-band how-band" aria-labelledby="how-title">
+      <div class="how shell">
       <header class="section-heading">
         <p class="overline">How it works</p>
         <h2 id="how-title">Good chats start simple.</h2>
@@ -78,9 +85,11 @@
         <li class="step step-blue"><span class="clay-icon sky"><svg class="icon" aria-hidden="true"><use href="#i-speech"/></svg></span><h3>Follow a prompt</h3><p>Try an everyday question in a pair or small group. See where the chat takes you.</p></li>
         <li class="step step-peach"><span class="clay-icon cream"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><h3>Take a phrase home</h3><p>Jot down something you heard and try it in your next conversation.</p></li>
       </ol>
+      </div>
     </section>
 
-    <section id="gallery" class="meetup shell" aria-labelledby="meetup-title">
+    <section id="gallery" class="section-band" aria-labelledby="meetup-title">
+      <div class="meetup shell">
       <header class="meetup-heading">
         <div class="section-heading"><p class="overline">The meetup</p><h2 id="meetup-title">A seat at the table.</h2></div>
         <p>A little coffee, a conversation starter, and room to try out your English.</p>
@@ -100,10 +109,12 @@
         </figure>
       </div>
       <p class="meetup-note">AI-generated images show what a meetup could look like.</p>
+      </div>
     </section>
 
-    <section id="try" class="practice shell" aria-labelledby="practice-title">
-      <div class="practice-inner">
+    <section id="try" class="practice section-band" aria-labelledby="practice-title">
+      <div class="band-photo practice-photo" aria-hidden="true"></div>
+      <div class="practice-inner shell">
         <div class="practice-copy"><p class="overline">A little practice</p><h2 id="practice-title">What would<br> you say?</h2><p>Say your answer out loud, then ask a friend the same question.</p></div>
         <div class="prompt-card">
           <div id="prompt-content" aria-live="polite" aria-atomic="true">
@@ -120,12 +131,50 @@
       </div>
     </section>
 
+    <section id="apply" class="apply section-band" aria-labelledby="apply-title">
+      <div class="apply-inner shell">
+        <div class="apply-intro">
+          <div class="band-photo apply-photo" aria-hidden="true"></div>
+          <div class="apply-intro-copy">
+            <span class="clay-icon mint"><svg class="icon" aria-hidden="true"><use href="#i-speech"/></svg></span>
+            <p class="overline">Join the club</p>
+            <h2 id="apply-title">Pull up a chair.</h2>
+            <p>Tell us a little about yourself. We’ll use your contact details to follow up when meetup plans are ready.</p>
+          </div>
+        </div>
+        <form id="application-form" class="application-form" action="/api/apply" method="post" aria-labelledby="application-heading" aria-describedby="application-privacy">
+          <h3 id="application-heading">Meetup application</h3>
+          <div class="application-fields">
+            <label>Full name <input name="name" autocomplete="name" maxlength="80" required placeholder="Your name"></label>
+            <label>Contact <input name="contact" maxlength="160" required placeholder="Email or phone number" aria-describedby="contact-hint"><small id="contact-hint">Use whichever you check most.</small></label>
+            <label class="application-wide">English level
+              <select name="level" required>
+                <option value="" selected disabled>Choose your level</option>
+                <option value="beginner">Beginner · I’m starting out</option>
+                <option value="intermediate">Intermediate · I can have everyday chats</option>
+                <option value="advanced">Advanced · I want more speaking practice</option>
+                <option value="unsure">I’m not sure yet</option>
+              </select>
+            </label>
+            <label class="application-wide">Why would you like to join?
+              <textarea name="reason" maxlength="1200" rows="4" required placeholder="A sentence or two is plenty."></textarea>
+            </label>
+            <div class="application-trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          </div>
+          <p class="application-privacy" id="application-privacy">The club organizer will use these details to review your application and contact you about the meetup.</p>
+          <button type="submit" class="button button-primary" disabled>Send application <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="application-status" id="application-status" role="status" aria-live="polite"></p>
+          <noscript><p>Turn on JavaScript to send your application.</p></noscript>
+        </form>
+      </div>
+    </section>
+
     <section id="faq" class="faq shell" aria-labelledby="faq-title">
       <header class="section-heading"><p class="overline">FAQ</p><h2 id="faq-title">Before you pull up a chair.</h2></header>
       <div class="faq-list">
         <details><summary>Do I need to be fluent?</summary><p>Beginners are welcome. If you can try a short introduction or answer a simple question, you have enough to get started.</p></details>
         <details><summary>What do we talk about?</summary><p>Everyday things like weekend plans, favorite food, travel, and little moments from our week. Each prompt gives you an easy way to start.</p></details>
-        <details><summary>When and where do you meet?</summary><p>Meeting dates and registration details will be posted here once they’re confirmed.</p></details>
+        <details><summary>When and where do you meet?</summary><p>Send an application and we’ll use your contact details to share meeting plans once they’re confirmed.</p></details>
       </div>
     </section>
   </main>

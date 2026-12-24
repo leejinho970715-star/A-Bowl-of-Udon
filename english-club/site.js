@@ -23,6 +23,7 @@ nextButton.addEventListener('click', () => {
   question.textContent = nextQuestion;
   starter.textContent = nextStarter;
   status.textContent = '';
+  question.dispatchEvent(new Event('promptchange', { bubbles: true }));
 });
 
 if (navigator.clipboard?.writeText) {
@@ -37,3 +38,68 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
+
+const applicationForm = document.getElementById('application-form');
+const applicationStatus = document.getElementById('application-status');
+const submitApplication = applicationForm.querySelector('button[type="submit"]');
+const contactField = applicationForm.elements.contact;
+const contactLooksValid = (value) => {
+  const digits = value.replace(/\D/g, '');
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value) || (/^[+\d().\s-]+$/u.test(value) && digits.length >= 7 && digits.length <= 15);
+};
+let lastApplication;
+
+submitApplication.disabled = false;
+contactField.addEventListener('input', () => contactField.setCustomValidity(''));
+applicationForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (submitApplication.disabled) return;
+
+  const fields = Object.fromEntries(new FormData(applicationForm));
+  for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
+  if (!contactLooksValid(fields.contact)) {
+    contactField.setCustomValidity('Enter a valid email address or phone number.');
+    contactField.reportValidity();
+    return;
+  }
+  if (!fields.name || !fields.reason) {
+    applicationStatus.dataset.state = 'error';
+    applicationStatus.textContent = 'Please enter your name and a short reason for joining.';
+    return;
+  }
+
+  const current = JSON.stringify(fields);
+  if (lastApplication?.fields !== current) lastApplication = { fields: current, id: crypto.randomUUID() };
+
+  submitApplication.disabled = true;
+  applicationStatus.dataset.state = 'pending';
+  applicationStatus.textContent = 'Sending your application…';
+  try {
+    const url = location.origin === 'https://a-bowl-of-udon.vercel.app'
+      ? 'https://small-talk-club.vercel.app/api/apply'
+      : applicationForm.action;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fields, id: lastApplication.id }),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) {
+      applicationStatus.dataset.state = 'error';
+      applicationStatus.textContent = response.status === 400
+        ? 'Check all four fields and try again.'
+        : 'We couldn’t send your application. Your answers are still here. Please try again.';
+      return;
+    }
+    if ((await response.json()).ok !== true) throw new Error('Application was not confirmed.');
+    applicationForm.reset();
+    lastApplication = undefined;
+    applicationStatus.dataset.state = 'success';
+    applicationStatus.textContent = 'Application received. We’ll be in touch with meetup details.';
+  } catch {
+    applicationStatus.dataset.state = 'error';
+    applicationStatus.textContent = 'We couldn’t send your application. Your answers are still here. Please try again.';
+  } finally {
+    submitApplication.disabled = false;
+  }
+});
