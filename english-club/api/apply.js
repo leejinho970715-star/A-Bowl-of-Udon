@@ -9,6 +9,26 @@ const levels = new Set(['beginner', 'intermediate', 'advanced', 'unsure']);
 const applicationId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const maxRequestBytes = 8192;
 
+async function notifyByEmail({ name, contact, level, reason }) {
+  try {
+    const apiKey = process.env.RESEND_API_KEY;
+    const to = process.env.NOTIFY_EMAIL;
+    if (!apiKey || !to) return;
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Just Talk <onboarding@resend.dev>',
+        to: [to],
+        subject: '[Just Talk] 새 신청',
+        text: '이름: ' + name + '\n연락처: ' + contact + '\n레벨: ' + level + '\n신청 이유: ' + reason,
+      }),
+    });
+  } catch (error) {
+    console.error('Failed to send notification email', error);
+  }
+}
+
 async function saveApplication(sql, { id, name, contact, level, reason }) {
   const insert = () => sql`
     insert into public.applications (id, name, contact, english_level, reason)
@@ -84,6 +104,7 @@ export async function POST(request) {
   if (!dbUrl) return reject(503);
   try {
     await saveApplication(neon(dbUrl), { id, name, contact, level, reason });
+    await notifyByEmail({ name, contact, level, reason });
   } catch (error) {
     console.error('Could not save the club application.', error.code ?? 'database_unavailable');
     return reject(503);
