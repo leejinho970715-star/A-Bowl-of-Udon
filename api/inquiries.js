@@ -4,6 +4,26 @@ const siteOrigin = 'https://a-bowl-of-udon.vercel.app';
 const requestLimit = 16384;
 const inquiryId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+async function notifyByEmail({ name, contact, message }) {
+  try {
+    const apiKey = process.env.RESEND_API_KEY;
+    const to = process.env.NOTIFY_EMAIL;
+    if (!apiKey || !to) return;
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: '우동한사발 <onboarding@resend.dev>',
+        to: [to],
+        subject: '[우동한사발] 새 문의',
+        text: '이름: ' + name + '\n연락처: ' + contact + '\n메시지: ' + message,
+      }),
+    });
+  } catch (error) {
+    console.error('Failed to send notification email', error);
+  }
+}
+
 async function saveInquiry(sql, { id, name, contact, message }) {
   const insert = () => sql`
     insert into public.inquiries (id, name, contact, message)
@@ -62,6 +82,7 @@ export async function POST(request) {
   if (!dbUrl) return reject(503);
   try {
     await saveInquiry(neon(dbUrl), { id, name, contact, message });
+    await notifyByEmail({ name, contact, message });
   } catch (error) {
     console.error('Could not save the udon inquiry.', error.code ?? 'database_unavailable');
     return reject(503);
